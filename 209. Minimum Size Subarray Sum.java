@@ -1,5 +1,6 @@
 class Solution {
     public int minSubArrayLen(int target_sum, int[] arr) {
+        
         int len = 0;
         int min_len = arr.length + 1;
 
