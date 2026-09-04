@@ -15,7 +15,6 @@ class Solution {
                 set.remove(s.charAt(low));
                 low++;
             }
-
             // Expand: add the current character — always runs, exactly once
             set.add(current);
             high++;
