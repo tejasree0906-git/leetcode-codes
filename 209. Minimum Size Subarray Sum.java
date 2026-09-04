@@ -12,6 +12,7 @@ class Solution {
             sum = sum + arr[high];
 
             while (sum >= target_sum) {
+                
                 /* length formula explanation:
                         at this particular moment, 
                 
@@ -21,17 +22,20 @@ class Solution {
                     so, high-low will result in one number less, so only we add +1 to the len,
                     so as to get the exact length of the window.
                     (once do this practically and check) */
+            
 
                 len = (high - low) + 1;
                 min_len = Math.min(min_len, len);
 
                 /*here, you are trying to reduce the size of the window and 
                 check whether u can find the shortest subarray having sum>=target*/
+                
                 sum = sum - arr[low];
                 low++;
 
             }
             //important: you have to increment high before u go to the next iteration!
+            
             high++;
         }
         if (min_len == (arr.length + 1))
