@@ -1,60 +1,52 @@
 class Solution {
     public String minWindow(String s, String t) {
         
-        int[] mapS=new int[256];
-        int[] mapT=new int[256];
+        int[] mapS = new int[256]; // freq of chars currently in window
+        int[] mapT = new int[256]; // freq of chars required (from t)
 
-        
-        for(char c:t.toCharArray())
-        {
-            mapT[(int)c]++;
+        for (char c : t.toCharArray()) {
+            mapT[(int) c]++; // build required frequency map
         }
 
-        int low=0;
-        int high=0;
-        int len=0;
-        int min_len=s.length()+1;
-        int min_start_index=-1;
+        int low = 0;
+        int high = 0;
+        int len = 0;
+        int min_len = s.length() + 1;   // track smallest valid window length
+        int min_start_index = -1;       // track start index of smallest window
 
-        
-        while(high<s.length())
-        {
-            mapS[(int)s.charAt(high)]++;
+        while (high < s.length()) {
+            mapS[(int) s.charAt(high)]++; // expand window: add current char
 
-            while(ifmatchfound(mapS,mapT))
-            {
-                len=(high-low)+1;
-                if(len<min_len)
-                {
-                    min_len=len;
-                    min_start_index=low;
+            while (ifmatchfound(mapS, mapT)) { // window has all chars needed
+                len = (high - low) + 1;
+
+                if (len < min_len) {          // found a smaller valid window
+                    min_len = len;
+                    min_start_index = low;
                 }
 
-                mapS[(int)s.charAt(low)]--;
+                mapS[(int) s.charAt(low)]--;  // shrink window: remove char at low
                 low++;
             }
-            high++;
+            high++; // keep expanding window
         }
-        if (min_len==s.length()+1)
-        {
-            return "";
+
+        if (min_len == s.length() + 1) {
+            return "";  // no valid window found
         }
-        return s.substring(min_start_index,min_start_index+min_len);
+
+        return s.substring(min_start_index, min_start_index + min_len); // return smallest window
     }
 
-    public boolean ifmatchfound(int[] mapS, int[] mapT)
-    {
-        for(int i=0;i<256;i++)
-        {
-            if(mapS[i]>=mapT[i])
-            {
-                continue;
-            }
-            else 
-            {
-                return false;
+    // checks if window currently contains enough of every required char
+    public boolean ifmatchfound(int[] mapS, int[] mapT) {
+        for (int i = 0; i < 256; i++) {
+            if (mapS[i] >= mapT[i]) {
+                continue; // this char's requirement is satisfied
+            } else {
+                return false; // not enough of this char yet
             }
         }
-        return true;
+        return true; // all chars satisfied
     }
 }
