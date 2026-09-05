@@ -38,10 +38,10 @@ class Solution {
         total = high - low + 1;
         //once we find the total, we have to compare it with the maxtotal.
         maxTotal = Math.max(maxTotal, total);
-
+        
+        //increemnting the value of high
         high++;
     }
     return maxTotal;
-       
     }
 }
