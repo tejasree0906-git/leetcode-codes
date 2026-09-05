@@ -34,9 +34,9 @@ class Solution {
         if (min_len == s.length() + 1) {
             return "";  // no valid window found
         }
-
         return s.substring(min_start_index, min_start_index + min_len); // return smallest window
     }
+
 
     // checks if window currently contains enough of every required char
     public boolean ifmatchfound(int[] mapS, int[] mapT) {
