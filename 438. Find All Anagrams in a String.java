@@ -46,6 +46,7 @@ class Solution {
     }
 
     public boolean isAnagram(int[] mapSS, int[] mapT) {
+        
         return Arrays.equals(mapSS, mapT); // just compares counts, no building — that's the whole optimization
     }
 }
