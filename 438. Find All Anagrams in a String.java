@@ -42,7 +42,6 @@ class Solution {
             start++;
             end++;
         }
-
         return index;
     }
 
