@@ -8,9 +8,9 @@ class Solution {
             char c = s.charAt(i);
             if (Character.isLetterOrDigit(c)) {
                 sb.append(c);
+                
             }
         }
-
         int left = 0;
         int right = sb.length() - 1;
 
@@ -22,7 +22,6 @@ class Solution {
             left++;
             right--;
         }
-
         return true; // all characters matched
     }
 }
