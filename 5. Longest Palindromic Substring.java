@@ -1,32 +1,64 @@
 class Solution {
-    public String longestPalindrome(String str) {
-        if (str.length() <= 1)
-            return str;
+    public String longestPalindrome(String s) {
+        int low, high;
+        String result = "";
+        String palindrome;
 
-        int resStart = 0, resEnd = 0;
+        // If string is empty or single character, it's already a palindrome
+        if (s.length() <= 1) {
+            return s;
+        }
 
-        for (int i = 0; i < str.length(); i++) {
-            int[] odd = expand(str, i, i);
-            if (odd[1] - odd[0] > resEnd - resStart) {
-                resStart = odd[0];
-                resEnd = odd[1];
+        for (int i = 0; i < s.length(); i++) {
+
+            // ============================================
+            // ODD LENGTH PALINDROME
+            // Center is a single character at index i
+            // Example: "aba" -> center is 'b'
+            // ============================================
+            low = i;
+            high = i;
+
+            // Expand outward while characters on both sides match
+            while (low >= 0 && high < s.length() && s.charAt(low) == s.charAt(high)) {
+                low--;
+                high++;
             }
 
-            int[] even = expand(str, i, i + 1);
-            if (even[1] - even[0] > resEnd - resStart) {
-                resStart = even[0];
-                resEnd = even[1];
+            // Extract the palindrome found (low+1 to high-1, but substring's
+            // end index is exclusive, so we use 'high' directly)
+            palindrome = s.substring(low + 1, high);
+
+            // Update result if this palindrome is longer than the current best
+            if (palindrome.length() > result.length()) {
+                result = palindrome;
+            }
+
+
+            // ============================================
+            // EVEN LENGTH PALINDROME
+            // Center is between two characters: index i-1 and i
+            // Example: "abba" -> center is between 'b' and 'b'
+            // ============================================
+            low = i - 1;
+            high = i;
+
+            // Expand outward while characters on both sides match
+            while (low >= 0 && high < s.length() && s.charAt(low) == s.charAt(high)) {
+                low--;
+                high++;
+            }
+
+            // Extract the palindrome found
+            palindrome = s.substring(low + 1, high);
+
+            // Update result if this palindrome is longer than the current best
+            if (palindrome.length() > result.length()) {
+                result = palindrome;
             }
         }
 
-        return str.substring(resStart, resEnd + 1);
-    }
-
-    private int[] expand(String str, int low, int high) {
-        while (low >= 0 && high < str.length() && str.charAt(low) == str.charAt(high)) {
-            low--;
-            high++;
-        }
-        return new int[]{low + 1, high - 1};
+        // Return the longest palindromic substring found
+        return result;
     }
 }
