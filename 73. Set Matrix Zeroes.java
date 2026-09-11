@@ -12,7 +12,6 @@ class Solution {
         int rt[] = new int[n];
         // ct[j] = -1 means column j contains at least one zero
         int ct[] = new int[m];
-
         // First pass: scan the matrix and mark rows/columns with a zero
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
@@ -22,7 +21,6 @@ class Solution {
                 }
             }
         }
-
         // Second pass: zero out every cell whose row or column was marked
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
