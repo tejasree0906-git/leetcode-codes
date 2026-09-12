@@ -1,23 +1,18 @@
 class Solution {
     public int pivotIndex(int[] arr) {
         int n = arr.length;
-        int leftSum[] = new int[n];
-        int rightSum[] = new int[n];
-
-        leftSum[0] = 0;
-        for (int i = 1; i < n; i++) {
-            leftSum[i] = leftSum[i - 1] + arr[i - 1];
+        int totalSum = 0;
+        for (int num : arr) {
+            totalSum += num;
         }
 
-        rightSum[n - 1] = 0;
-        for (int i = n - 2; i >= 0; i--) {
-            rightSum[i] = rightSum[i + 1] + arr[i + 1];
-        }
-
+        int leftSum = 0;
         for (int i = 0; i < n; i++) {
-            if (leftSum[i] == rightSum[i]) {
+            int rightSum = totalSum - leftSum - arr[i];
+            if (leftSum == rightSum) {
                 return i;
             }
+            leftSum += arr[i];
         }
 
         return -1;
