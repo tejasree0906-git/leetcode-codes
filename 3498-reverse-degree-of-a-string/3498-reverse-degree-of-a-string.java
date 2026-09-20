@@ -1,10 +1,9 @@
+import java.util.stream.IntStream;
+
 class Solution {
     public int reverseDegree(String s) {
-        char[] arr = s.toCharArray();
-        int sum = 0;
-        for (int i = 0; i < arr.length; i++) {
-            sum += (26 - (arr[i] - 'a')) * (i + 1);
-        }
-        return sum;
+        return IntStream.range(0, s.length())
+                .map(i -> (26 - (s.charAt(i) - 'a')) * (i + 1))
+                .sum();
     }
 }
