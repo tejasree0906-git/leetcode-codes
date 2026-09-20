@@ -1,9 +1,14 @@
-import java.util.stream.IntStream;
-
 class Solution {
     public int reverseDegree(String s) {
-        return IntStream.range(0, s.length())
-                .map(i -> (26 - (s.charAt(i) - 'a')) * (i + 1))
-                .sum();
+        int[] reverseVal = new int[26];
+        for (int i = 0; i < 26; i++) {
+            reverseVal[i] = 26 - i;
+        }
+        
+        int sum = 0;
+        for (int i = 0; i < s.length(); i++) {
+            sum += reverseVal[s.charAt(i) - 'a'] * (i + 1);
+        }
+        return sum;
     }
 }
