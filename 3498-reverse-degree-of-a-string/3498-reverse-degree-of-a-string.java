@@ -1,9 +1,9 @@
 class Solution {
     public int reverseDegree(String s) {
+        char[] arr = s.toCharArray();
         int sum = 0;
-        for (int i = 0; i < s.length(); i++) {
-            int reverseAlphaPos = 26 - (s.charAt(i) - 'a');
-            sum += reverseAlphaPos * (i + 1);
+        for (int i = 0; i < arr.length; i++) {
+            sum += (26 - (arr[i] - 'a')) * (i + 1);
         }
         return sum;
     }
