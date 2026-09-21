@@ -1,21 +1,16 @@
 class Solution {
     public long[] resultArray(int[] nums, int k) {
-        int[][] mulTable = new int[k][k];
-        for (int r = 0; r < k; r++)
-            for (int x = 0; x < k; x++)
-                mulTable[r][x] = (r * x) % k;
-        
+        int n = nums.length;
         long[] result = new long[k];
         int[] cnt = new int[k];
         
-        for (int num : nums) {
-            int r = num % k;
+        for (int i = n - 1; i >= 0; i--) {
+            int r = nums[i] % k;
             int[] newCnt = new int[k];
             newCnt[r]++;
-            int[] row = mulTable[r];
             for (int x = 0; x < k; x++) {
                 if (cnt[x] > 0) {
-                    newCnt[row[x]] += cnt[x];
+                    newCnt[(r * x) % k] += cnt[x];
                 }
             }
             cnt = newCnt;
