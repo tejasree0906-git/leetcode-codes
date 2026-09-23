@@ -1,33 +1,26 @@
-import java.util.HashMap;
-
 class Solution {
     public int minOperations(int[] nums, int x) {
-        int n = nums.length;
         int total = 0;
         for (int num : nums) total += num;
         
         int target = total - x;
-        if (target < 0) return -1;
-        if (target == 0) return n;   // <-- FIX: entire array must be removed
-        
-        HashMap<Integer, Integer> prefixIndex = new HashMap<>();
-        prefixIndex.put(0, -1);
+        if (target < 0) return -1; // x is bigger than total sum
+        if (target == 0) return nums.length;
         
         int maxLen = -1;
-        int prefixSum = 0;
+        int left = 0, sum = 0;
         
-        for (int i = 0; i < n; i++) {
-            prefixSum += nums[i];
-            
-            int need = prefixSum - target;
-            if (prefixIndex.containsKey(need)) {
-                int len = i - prefixIndex.get(need);
-                maxLen = Math.max(maxLen, len);
+        for (int right = 0; right < nums.length; right++) {
+            sum += nums[right];
+            while (sum > target && left <= right) {
+                sum -= nums[left];
+                left++;
             }
-            
-            prefixIndex.putIfAbsent(prefixSum, i);
+            if (sum == target) {
+                maxLen = Math.max(maxLen, right - left + 1);
+            }
         }
         
-        return maxLen == -1 ? -1 : n - maxLen;
+        return maxLen == -1 ? -1 : nums.length - maxLen;
     }
 }
