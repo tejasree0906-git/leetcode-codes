@@ -1,10 +1,9 @@
 class Solution {
     public int smallestIndex(int[] nums) {
         for (int i = 0; i < nums.length; i++) {
-            int sum = 0;
-            for (char c : String.valueOf(nums[i]).toCharArray()) {
-                sum += c - '0';
-            }
+            int sum = String.valueOf(nums[i]).chars()
+                    .map(c -> c - '0')
+                    .sum();
             if (sum == i) return i;
         }
         return -1;
