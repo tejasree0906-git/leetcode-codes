@@ -1,50 +1,98 @@
 import java.util.*;
 
 class Solution {
+    private String s;
+    private int i;
+
+    private static class Node {
+        String type;       // "letter", "union", "concat"
+        String letter;
+        List<Node> children = new ArrayList<>();
+        Node(String type) { this.type = type; }
+    }
+
     public List<String> braceExpansionII(String expression) {
-        int[] pos = {0};
-        TreeSet<String> result = parseExpr(expression, pos);
-        return new ArrayList<>(result);
-    }
-
-    private TreeSet<String> parseExpr(String s, int[] pos) {
-        TreeSet<String> result = parseTerm(s, pos);
-        while (pos[0] < s.length() && s.charAt(pos[0]) == ',') {
-            pos[0]++;
-            result.addAll(parseTerm(s, pos));
-        }
+        this.s = expression;
+        this.i = 0;
+        Node tree = parseExpr();
+        Set<String> resultSet = evaluate(tree);
+        List<String> result = new ArrayList<>(resultSet);
+        Collections.sort(result);
         return result;
     }
 
-    private TreeSet<String> parseTerm(String s, int[] pos) {
-        TreeSet<String> result = new TreeSet<>();
-        result.add("");
-        while (pos[0] < s.length() && s.charAt(pos[0]) != ',' && s.charAt(pos[0]) != '}') {
-            TreeSet<String> factor = parseFactor(s, pos);
-            TreeSet<String> merged = new TreeSet<>();
-            for (String a : result) {
-                for (String b : factor) {
-                    merged.add(a + b);
-                }
-            }
-            result = merged;
+    private Node parseExpr() {
+        List<Node> terms = new ArrayList<>();
+        terms.add(parseTerm());
+        while (i < s.length() && s.charAt(i) == ',') {
+            i++;
+            terms.add(parseTerm());
         }
-        return result;
+        if (terms.size() == 1) return terms.get(0);
+        Node node = new Node("union");
+        node.children = terms;
+        return node;
     }
 
-    private TreeSet<String> parseFactor(String s, int[] pos) {
-        TreeSet<String> result = new TreeSet<>();
-        if (s.charAt(pos[0]) == '{') {
-            pos[0]++;
-            result = parseExpr(s, pos);
-            pos[0]++; // skip '}'
+    private Node parseTerm() {
+        List<Node> factors = new ArrayList<>();
+        while (i < s.length() && s.charAt(i) != ',' && s.charAt(i) != '}') {
+            factors.add(parseFactor());
+        }
+        if (factors.size() == 1) return factors.get(0);
+        Node node = new Node("concat");
+        node.children = factors;
+        return node;
+    }
+
+    private Node parseFactor() {
+        if (s.charAt(i) == '{') {
+            i++;
+            Node node = parseExpr();
+            i++; // skip '}'
+            return node;
         } else {
-            int start = pos[0];
-            while (pos[0] < s.length() && Character.isLowerCase(s.charAt(pos[0]))) {
-                pos[0]++;
+            int start = i;
+            while (i < s.length() && Character.isLowerCase(s.charAt(i))) {
+                i++;
             }
-            result.add(s.substring(start, pos[0]));
+            Node node = new Node("letter");
+            node.letter = s.substring(start, i);
+            return node;
         }
-        return result;
+    }
+
+    private Set<String> evaluate(Node node) {
+        switch (node.type) {
+            case "letter": {
+                Set<String> set = new HashSet<>();
+                set.add(node.letter);
+                return set;
+            }
+            case "union": {
+                Set<String> result = new HashSet<>();
+                for (Node child : node.children) {
+                    result.addAll(evaluate(child));
+                }
+                return result;
+            }
+            case "concat": {
+                Set<String> result = new HashSet<>();
+                result.add("");
+                for (Node child : node.children) {
+                    Set<String> childSet = evaluate(child);
+                    Set<String> next = new HashSet<>();
+                    for (String a : result) {
+                        for (String b : childSet) {
+                            next.add(a + b);
+                        }
+                    }
+                    result = next;
+                }
+                return result;
+            }
+            default:
+                return new HashSet<>();
+        }
     }
 }
