@@ -1,98 +1,84 @@
 import java.util.*;
 
 class Solution {
-    private String s;
-    private int i;
-
-    private static class Node {
-        String type;       // "letter", "union", "concat"
-        String letter;
-        List<Node> children = new ArrayList<>();
-        Node(String type) { this.type = type; }
-    }
+    // Single pointer into the expression, shared across all recursive calls
+    private int pos = 0;
+    private String expr;
 
     public List<String> braceExpansionII(String expression) {
-        this.s = expression;
-        this.i = 0;
-        Node tree = parseExpr();
-        Set<String> resultSet = evaluate(tree);
+        this.expr = expression;
+        this.pos = 0;
+
+        // Parse the whole expression into the final set of words
+        Set<String> resultSet = parseUnion();
+
+        // Sort once at the end (HashSet during computation is faster than TreeSet)
         List<String> result = new ArrayList<>(resultSet);
         Collections.sort(result);
         return result;
     }
 
-    private Node parseExpr() {
-        List<Node> terms = new ArrayList<>();
-        terms.add(parseTerm());
-        while (i < s.length() && s.charAt(i) == ',') {
-            i++;
-            terms.add(parseTerm());
+    // ----------------------------------------------------------------------
+    // parseUnion handles comma-separated terms:  term , term , term ...
+    // Result = union of all term results
+    // ----------------------------------------------------------------------
+    private Set<String> parseUnion() {
+        Set<String> result = new HashSet<>(parseConcat());
+
+        while (pos < expr.length() && expr.charAt(pos) == ',') {
+            pos++;                          // skip ','
+            result.addAll(parseConcat());   // union with next term
         }
-        if (terms.size() == 1) return terms.get(0);
-        Node node = new Node("union");
-        node.children = terms;
-        return node;
+
+        return result;
     }
 
-    private Node parseTerm() {
-        List<Node> factors = new ArrayList<>();
-        while (i < s.length() && s.charAt(i) != ',' && s.charAt(i) != '}') {
-            factors.add(parseFactor());
-        }
-        if (factors.size() == 1) return factors.get(0);
-        Node node = new Node("concat");
-        node.children = factors;
-        return node;
-    }
+    // ----------------------------------------------------------------------
+    // parseConcat handles concatenation of factors: factor factor factor ...
+    // Result = cartesian product concatenation of all factor results
+    // Stops when it sees ',' (next term) or '}' (end of enclosing group)
+    // ----------------------------------------------------------------------
+    private Set<String> parseConcat() {
+        Set<String> result = new HashSet<>();
+        result.add("");   // identity element for concatenation
 
-    private Node parseFactor() {
-        if (s.charAt(i) == '{') {
-            i++;
-            Node node = parseExpr();
-            i++; // skip '}'
-            return node;
-        } else {
-            int start = i;
-            while (i < s.length() && Character.isLowerCase(s.charAt(i))) {
-                i++;
-            }
-            Node node = new Node("letter");
-            node.letter = s.substring(start, i);
-            return node;
-        }
-    }
+        while (pos < expr.length() && expr.charAt(pos) != ',' && expr.charAt(pos) != '}') {
+            Set<String> factor = parseFactor();
+            Set<String> merged = new HashSet<>();
 
-    private Set<String> evaluate(Node node) {
-        switch (node.type) {
-            case "letter": {
-                Set<String> set = new HashSet<>();
-                set.add(node.letter);
-                return set;
-            }
-            case "union": {
-                Set<String> result = new HashSet<>();
-                for (Node child : node.children) {
-                    result.addAll(evaluate(child));
+            // Cartesian product: combine every existing prefix with every new suffix
+            for (String prefix : result) {
+                for (String suffix : factor) {
+                    merged.add(prefix + suffix);
                 }
-                return result;
             }
-            case "concat": {
-                Set<String> result = new HashSet<>();
-                result.add("");
-                for (Node child : node.children) {
-                    Set<String> childSet = evaluate(child);
-                    Set<String> next = new HashSet<>();
-                    for (String a : result) {
-                        for (String b : childSet) {
-                            next.add(a + b);
-                        }
-                    }
-                    result = next;
-                }
-                return result;
-            }
-            default:
-                return new HashSet<>();
+            result = merged;
         }
+
+        return result;
+    }
+
+    // ----------------------------------------------------------------------
+    // parseFactor handles a single unit:
+    //   - a brace-enclosed sub-expression  { ... }
+    //   - a run of consecutive lowercase letters (a plain word)
+    // ----------------------------------------------------------------------
+    private Set<String> parseFactor() {
+        if (expr.charAt(pos) == '{') {
+            pos++;                       // skip '{'
+            Set<String> inner = parseUnion();
+            pos++;                       // skip '}'
+            return inner;
+        }
+
+        // Plain letters: consume the whole run as one word
+        int start = pos;
+        while (pos < expr.length() && Character.isLowerCase(expr.charAt(pos))) {
+            pos++;
+        }
+
+        Set<String> singleWord = new HashSet<>();
+        singleWord.add(expr.substring(start, pos));
+        return singleWord;
     }
 }
