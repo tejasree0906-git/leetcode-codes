@@ -2,24 +2,39 @@ import java.util.*;
 
 class Solution {
     public String evaluate(String s, List<List<String>> knowledge) {
-        Map<String, String> map = new HashMap<>();
+        // Build a lookup table: key -> value, for O(1) access during the scan
+        Map<String, String> keyToValue = new HashMap<>();
         for (List<String> pair : knowledge) {
-            map.put(pair.get(0), pair.get(1));
+            keyToValue.put(pair.get(0), pair.get(1));
         }
 
-        StringBuilder res = new StringBuilder();
-        int i = 0, n = s.length();
+        StringBuilder result = new StringBuilder();
+        int n = s.length();
+        int i = 0;
+
+        // Single pass through the string — O(n + m) overall
         while (i < n) {
-            if (s.charAt(i) == '(') {
-                int j = s.indexOf(')', i);
-                String key = s.substring(i + 1, j);
-                res.append(map.getOrDefault(key, "?"));
-                i = j + 1;
+            char current = s.charAt(i);
+
+            if (current == '(') {
+                // Found the start of a bracket pair — find its matching ')'
+                int closeIndex = s.indexOf(')', i);
+
+                // Extract the key between the parentheses
+                String key = s.substring(i + 1, closeIndex);
+
+                // Look up the value; fall back to "?" if unknown
+                result.append(keyToValue.getOrDefault(key, "?"));
+
+                // Jump past the closing bracket
+                i = closeIndex + 1;
             } else {
-                res.append(s.charAt(i));
+                // Regular character outside any brackets — copy as-is
+                result.append(current);
                 i++;
             }
         }
-        return res.toString();
+
+        return result.toString();
     }
 }
