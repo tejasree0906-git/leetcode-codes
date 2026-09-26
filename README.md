@@ -5,6 +5,7 @@
 |  |
 | ------- |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
+| [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
 ## Simulation
 |  |
@@ -14,6 +15,7 @@
 |  |
 | ------- |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
+| [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
 | [3525-find-x-value-of-array-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3525-find-x-value-of-array-ii) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
@@ -36,6 +38,7 @@
 | ------- |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
+| [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 ## Binary Search
 |  |
 | ------- |
