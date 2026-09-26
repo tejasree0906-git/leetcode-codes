@@ -1,5 +1,4 @@
 import java.util.*;
-import java.util.regex.*;
 
 class Solution {
     public String evaluate(String s, List<List<String>> knowledge) {
@@ -8,16 +7,19 @@ class Solution {
             map.put(pair.get(0), pair.get(1));
         }
 
-        Pattern pattern = Pattern.compile("\\(([a-z]+)\\)");
-        Matcher matcher = pattern.matcher(s);
         StringBuilder res = new StringBuilder();
-
-        while (matcher.find()) {
-            String value = map.getOrDefault(matcher.group(1), "?");
-            matcher.appendReplacement(res, Matcher.quoteReplacement(value));
+        int i = 0, n = s.length();
+        while (i < n) {
+            if (s.charAt(i) == '(') {
+                int j = s.indexOf(')', i);
+                String key = s.substring(i + 1, j);
+                res.append(map.getOrDefault(key, "?"));
+                i = j + 1;
+            } else {
+                res.append(s.charAt(i));
+                i++;
+            }
         }
-        matcher.appendTail(res);
-
         return res.toString();
     }
 }
