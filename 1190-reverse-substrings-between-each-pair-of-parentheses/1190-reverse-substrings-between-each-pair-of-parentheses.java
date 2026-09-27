@@ -1,35 +1,32 @@
 class Solution {
+    private int index = 0;
+    private String s;
+
     public String reverseParentheses(String s) {
-        StringBuilder sb = new StringBuilder(s);
-        Deque<Integer> stack = new ArrayDeque<>();
-        
-        for (int i = 0; i < sb.length(); i++) {
-            if (sb.charAt(i) == '(') {
-                stack.push(i);
-            } else if (sb.charAt(i) == ')') {
-                int start = stack.pop();
-                reverse(sb, start + 1, i - 1);
-            }
-        }
-        
-        // Remove all brackets
-        StringBuilder result = new StringBuilder();
-        for (char c : sb.toString().toCharArray()) {
-            if (c != '(' && c != ')') {
-                result.append(c);
-            }
-        }
-        
-        return result.toString();
+        this.s = s;
+        this.index = 0;
+        return solve(false); // top level: do not reverse
     }
-    
-    private void reverse(StringBuilder sb, int left, int right) {
-        while (left < right) {
-            char temp = sb.charAt(left);
-            sb.setCharAt(left, sb.charAt(right));
-            sb.setCharAt(right, temp);
-            left++;
-            right--;
+
+    private String solve(boolean reverse) {
+        StringBuilder sb = new StringBuilder();
+
+        while (index < s.length() && s.charAt(index) != ')') {
+            char c = s.charAt(index);
+            if (c == '(') {
+                index++;              // skip '('
+                String inner = solve(true); // nested call: must reverse
+                sb.append(inner);
+                index++;              // skip ')'
+            } else {
+                sb.append(c);
+                index++;
+            }
         }
+
+        if (reverse) {
+            sb.reverse();
+        }
+        return sb.toString();
     }
 }
