@@ -1,16 +1,17 @@
-import java.util.Stack;
-
 class Solution {
+    private int i = 0;
+
     public int maxDepth(String s) {
-        Stack<Character> stack = new Stack<>();
+        i = 0;
+        return helper(s);
+    }
+
+    private int helper(String s) {
         int max = 0;
-        for (char c : s.toCharArray()) {
-            if (c == '(') {
-                stack.push(c);
-                max = Math.max(max, stack.size());
-            } else if (c == ')') {
-                stack.pop();
-            }
+        while (i < s.length()) {
+            char c = s.charAt(i++);
+            if (c == '(') max = Math.max(max, 1 + helper(s));
+            else if (c == ')') return max;
         }
         return max;
     }
