@@ -1,14 +1,19 @@
 class Solution {
     public int[] maxDepthAfterSplit(String seq) {
-        int[] answer = new int[seq.length()];
+        int n = seq.length();
+        int[] answer = new int[n];
+        Deque<Integer> stack = new ArrayDeque<>();
         int depth = 0;
-        for (int i = 0; i < seq.length(); i++) {
-            char c = seq.charAt(i);
-            if (c == '(') {
+
+        for (int i = 0; i < n; i++) {
+            if (seq.charAt(i) == '(') {
                 depth++;
-                answer[i] = depth % 2;
+                int group = depth % 2;
+                answer[i] = group;
+                stack.push(group);
             } else {
-                answer[i] = depth % 2;
+                int group = stack.pop();
+                answer[i] = group;
                 depth--;
             }
         }
