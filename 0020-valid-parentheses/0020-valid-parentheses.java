@@ -1,16 +1,16 @@
 class Solution {
     public boolean isValid(String s) {
-        Deque<Character> stack = new ArrayDeque<>();
+        char[] stack = new char[s.length()];
+        int top = -1;
 
         for (char c : s.toCharArray()) {
-            switch (c) {
-                case '(': stack.push(')'); break;
-                case '[': stack.push(']'); break;
-                case '{': stack.push('}'); break;
-                default:
-                    if (stack.isEmpty() || stack.pop() != c) return false;
+            if (c == '(') stack[++top] = ')';
+            else if (c == '[') stack[++top] = ']';
+            else if (c == '{') stack[++top] = '}';
+            else {
+                if (top == -1 || stack[top--] != c) return false;
             }
         }
-        return stack.isEmpty();
+        return top == -1;
     }
 }
