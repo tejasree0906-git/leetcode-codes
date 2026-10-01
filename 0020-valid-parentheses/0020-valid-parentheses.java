@@ -1,17 +1,14 @@
 class Solution {
     public boolean isValid(String s) {
-        Map<Character, Character> map = new HashMap<>();
-        map.put(')', '(');
-        map.put(']', '[');
-        map.put('}', '{');
-
         Deque<Character> stack = new ArrayDeque<>();
 
         for (char c : s.toCharArray()) {
-            if (map.containsKey(c)) {
-                if (stack.isEmpty() || stack.pop() != map.get(c)) return false;
-            } else {
-                stack.push(c);
+            switch (c) {
+                case '(': stack.push(')'); break;
+                case '[': stack.push(']'); break;
+                case '{': stack.push('}'); break;
+                default:
+                    if (stack.isEmpty() || stack.pop() != c) return false;
             }
         }
         return stack.isEmpty();
