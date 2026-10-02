@@ -1,16 +1,28 @@
 class Solution {
-    public List<String> generateParenthesis(int n) {
-        List<String> result = new ArrayList<>();
-        backtrack(result, "", 0, 0, n);
-        return result;
+    static class State {
+        String str;
+        int open, close;
+        State(String str, int open, int close) {
+            this.str = str;
+            this.open = open;
+            this.close = close;
+        }
     }
 
-    private void backtrack(List<String> result, String current, int open, int close, int n) {
-        if (current.length() == 2 * n) {
-            result.add(current);
-            return;
+    public List<String> generateParenthesis(int n) {
+        List<String> result = new ArrayList<>();
+        Queue<State> queue = new LinkedList<>();
+        queue.offer(new State("", 0, 0));
+
+        while (!queue.isEmpty()) {
+            State cur = queue.poll();
+            if (cur.str.length() == 2 * n) {
+                result.add(cur.str);
+                continue;
+            }
+            if (cur.open < n) queue.offer(new State(cur.str + "(", cur.open + 1, cur.close));
+            if (cur.close < cur.open) queue.offer(new State(cur.str + ")", cur.open, cur.close + 1));
         }
-        if (open < n) backtrack(result, current + "(", open + 1, close, n);
-        if (close < open) backtrack(result, current + ")", open, close + 1, n);
+        return result;
     }
 }
