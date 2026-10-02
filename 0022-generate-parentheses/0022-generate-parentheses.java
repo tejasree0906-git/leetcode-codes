@@ -1,28 +1,19 @@
 class Solution {
-    static class State {
-        String str;
-        int open, close;
-        State(String str, int open, int close) {
-            this.str = str;
-            this.open = open;
-            this.close = close;
-        }
-    }
-
     public List<String> generateParenthesis(int n) {
-        List<String> result = new ArrayList<>();
-        Queue<State> queue = new LinkedList<>();
-        queue.offer(new State("", 0, 0));
+        List<List<String>> dp = new ArrayList<>();
+        dp.add(List.of("")); // dp[0]
 
-        while (!queue.isEmpty()) {
-            State cur = queue.poll();
-            if (cur.str.length() == 2 * n) {
-                result.add(cur.str);
-                continue;
+        for (int i = 1; i <= n; i++) {
+            List<String> current = new ArrayList<>();
+            for (int j = 0; j < i; j++) {
+                for (String left : dp.get(j)) {
+                    for (String right : dp.get(i - 1 - j)) {
+                        current.add("(" + left + ")" + right);
+                    }
+                }
             }
-            if (cur.open < n) queue.offer(new State(cur.str + "(", cur.open + 1, cur.close));
-            if (cur.close < cur.open) queue.offer(new State(cur.str + ")", cur.open, cur.close + 1));
+            dp.add(current);
         }
-        return result;
+        return dp.get(n);
     }
 }
