@@ -1,23 +1,37 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 class Solution {
     public boolean checkValidString(String s) {
-        int low = 0;   // minimum possible open '(' count
-        int high = 0;  // maximum possible open '(' count
+        Deque<Integer> open = new ArrayDeque<>();
+        Deque<Integer> stars = new ArrayDeque<>();
 
-        for (char c : s.toCharArray()) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
             if (c == '(') {
-                low++;
-                high++;
-            } else if (c == ')') {
-                low--;
-                high--;
-            } else { // '*'
-                low--;   // treat as ')'
-                high++;  // treat as '('
+                open.push(i);
+            } else if (c == '*') {
+                stars.push(i);
+            } else { // ')'
+                if (!open.isEmpty()) {
+                    open.pop();
+                } else if (!stars.isEmpty()) {
+                    stars.pop();
+                } else {
+                    return false;
+                }
             }
-            if (high < 0) return false; // too many ')' even if all '*' are '('
-            if (low < 0) low = 0;       // '*' as empty; low cannot go negative
         }
 
-        return low == 0;
+        // Match remaining '(' with '*' that appear after them
+        while (!open.isEmpty() && !stars.isEmpty()) {
+            if (open.peek() > stars.peek()) {
+                return false; // '(' has no '*' after it to close it
+            }
+            open.pop();
+            stars.pop();
+        }
+
+        return open.isEmpty();
     }
 }
