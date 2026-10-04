@@ -1,27 +1,40 @@
 class Solution {
     public boolean checkValidString(String s) {
-        int minOpen = 0;
-        int maxOpen = 0;
+        // Track the range of possible unmatched '(' counts:
+        //   lo = fewest possible unmatched '(' (stars treated as ')' or empty)
+        //   hi = most possible unmatched '(' (stars treated as '(')
+        int lo = 0;
+        int hi = 0;
 
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
 
             if (c == '(') {
-                minOpen++;
-                maxOpen++;
+                // An opening bracket increases both bounds
+                lo++;
+                hi++;
             } else if (c == ')') {
-                minOpen = Math.max(minOpen - 1, 0);
-                maxOpen--;
+                // A closing bracket decreases both bounds
+                lo--;
+                hi--;
             } else {
-                // '*' can reduce open count (as ')'), keep it (as empty),
-                // or increase it (as '(')
-                minOpen = Math.max(minOpen - 1, 0);
-                maxOpen++;
+                // '*' can close a '(' (lo--), act as empty (lo stays),
+                // or open a '(' (hi++)
+                lo--;
+                hi++;
             }
 
-            if (maxOpen < 0) return false;
+            // Even if every '*' were '(', there are too many ')' so far
+            if (hi < 0) {
+                return false;
+            }
+
+            // The lower bound cannot go below zero, since unmatched ')'
+            // can always be absorbed by treating some '*' as empty
+            lo = Math.max(lo, 0);
         }
 
-        return minOpen == 0;
+        // Valid only if zero unmatched '(' is achievable
+        return lo == 0;
     }
 }
