@@ -1,39 +1,27 @@
-import java.util.HashMap;
-import java.util.Map;
-
 class Solution {
-    private String s;
-    private int n;
-    private Map<String, Boolean> memo = new HashMap<>();
-
     public boolean checkValidString(String s) {
-        this.s = s;
-        this.n = s.length();
-        return helper(0, 0);
-    }
+        int minOpen = 0;
+        int maxOpen = 0;
 
-    // open = number of unmatched '(' seen so far
-    private boolean helper(int i, int open) {
-        if (open < 0) return false;
-        if (i == n) return open == 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
 
-        String key = i + "," + open;
-        if (memo.containsKey(key)) return memo.get(key);
+            if (c == '(') {
+                minOpen++;
+                maxOpen++;
+            } else if (c == ')') {
+                minOpen = Math.max(minOpen - 1, 0);
+                maxOpen--;
+            } else {
+                // '*' can reduce open count (as ')'), keep it (as empty),
+                // or increase it (as '(')
+                minOpen = Math.max(minOpen - 1, 0);
+                maxOpen++;
+            }
 
-        char c = s.charAt(i);
-        boolean result;
-        if (c == '(') {
-            result = helper(i + 1, open + 1);
-        } else if (c == ')') {
-            result = helper(i + 1, open - 1);
-        } else {
-            // '*' can be '(', ')', or empty
-            result = helper(i + 1, open + 1)
-                  || helper(i + 1, open - 1)
-                  || helper(i + 1, open);
+            if (maxOpen < 0) return false;
         }
 
-        memo.put(key, result);
-        return result;
+        return minOpen == 0;
     }
 }
