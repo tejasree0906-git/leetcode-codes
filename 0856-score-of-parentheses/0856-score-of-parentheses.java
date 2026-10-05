@@ -1,21 +1,30 @@
 class Solution {
     public int scoreOfParentheses(String s) {
+        // ─────────────────────────────────────────────────────────────
+        // Idea: every "()" pair contributes 2^depth to the final score,
+        // where depth is how many pairs enclose it.
+        // ─────────────────────────────────────────────────────────────
         int score = 0;
-        int balance = 0;
-        int start = 0;
+        int depth = 0;
 
         for (int i = 0; i < s.length(); i++) {
-            balance += (s.charAt(i) == '(') ? 1 : -1;
-            if (balance == 0) {
-                // s[start..i] is a top-level balanced block
-                if (i - start == 1) {
-                    score += 1;                             // it is "()"
-                } else {
-                    score += 2 * scoreOfParentheses(s.substring(start + 1, i)); // it is "(A)"
+            // ── Opening bracket: we descend one level deeper ──
+            if (s.charAt(i) == '(') {
+                depth++;
+            }
+            // ── Closing bracket: we climb back out one level ──
+            else {
+                depth--;
+
+                // A "()" pair is exactly when the previous char was '('.
+                // Its contribution is 2^depth, computed as a bit shift.
+                if (s.charAt(i - 1) == '(') {
+                    score += 1 << depth;
                 }
-                start = i + 1;
             }
         }
+
+        // ── Done: total accumulated score ──
         return score;
     }
 }
