@@ -1,20 +1,21 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 class Solution {
-    public int scoreOfParentheses(String s) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        int current = 0; // score of the group currently being built
+    private int i;
 
-        for (char c : s.toCharArray()) {
-            if (c == '(') {
-                stack.push(current);  // save the outer score
-                current = 0;          // start a new inner group
-            } else {
-                // a ')' closes a group: "()" gives 1, "(A)" gives 2*A
-                current = stack.pop() + Math.max(2 * current, 1);
-            }
+    public int scoreOfParentheses(String s) {
+        i = 0;
+        return parse(s);
+    }
+
+    // Parses a balanced sequence starting at i until its matching ')' or end of string
+    private int parse(String s) {
+        int score = 0;
+        while (i < s.length() && s.charAt(i) == '(') {
+            i++; // consume '('
+            int inner = parse(s); // score of the inside of this pair
+            i++; // consume ')'
+            // "()" has inner = 0 → contributes 1; otherwise 2 * inner
+            score += (inner == 0) ? 1 : 2 * inner;
         }
-        return current;
+        return score;
     }
 }
