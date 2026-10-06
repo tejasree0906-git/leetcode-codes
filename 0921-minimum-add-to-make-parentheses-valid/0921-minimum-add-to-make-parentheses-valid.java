@@ -1,18 +1,16 @@
-// Version 1: Greedy scan with two counters
+// Version 3: Balance tracking (single integer)
 class Solution {
     public int minAddToMakeValid(String s) {
-        int open = 0;   // unmatched '(' seen so far
-        int added = 0;  // parentheses we must insert
+        int balance = 0;   // net count of '(' minus ')'
+        int moves = 0;
 
-        for (char c : s.toCharArray()) {
-            if (c == '(') {
-                open++;
-            } else if (open > 0) {
-                open--;          // ')' matches a pending '('
-            } else {
-                added++;         // ')' with nothing to match: insert a '('
+        for (int i = 0; i < s.length(); i++) {
+            balance += (s.charAt(i) == '(') ? 1 : -1;
+            if (balance < 0) {       // a ')' went unmatched
+                moves++;             // insert a '(' to fix it
+                balance = 0;
             }
         }
-        return added + open;     // leftover '(' each need a ')'
+        return moves + balance;      // remaining '(' need ')'
     }
 }
