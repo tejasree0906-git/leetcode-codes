@@ -3,44 +3,51 @@ import java.util.*;
 class Solution {
 
     public List<String> removeInvalidParentheses(String s) {
-        List<String> result = new ArrayList<>();
-        Set<String> visited = new HashSet<>();
-        Queue<String> queue = new LinkedList<>();
-
-        queue.offer(s);
-        visited.add(s);
-        boolean found = false;
-
-        while (!queue.isEmpty()) {
-            String cur = queue.poll();
-
-            if (isValid(cur)) {
-                result.add(cur);
-                found = true;
-            }
-            if (found) continue; // don't expand past the first valid level
-
-            for (int i = 0; i < cur.length(); i++) {
-                char c = cur.charAt(i);
-                if (c != '(' && c != ')') continue;
-                String next = cur.substring(0, i) + cur.substring(i + 1);
-                if (visited.add(next)) {
-                    queue.offer(next);
-                }
-            }
-        }
-        return result;
+        int[] rem = countMinRemovals(s); // [leftToRemove, rightToRemove]
+        Set<String> result = new HashSet<>();
+        dfs(s, 0, 0, 0, rem[0], rem[1], new StringBuilder(), result);
+        return new ArrayList<>(result);
     }
 
-    private boolean isValid(String s) {
-        int balance = 0;
+    private void dfs(String s, int idx, int openCount, int closeCount,
+                     int remL, int remR, StringBuilder path, Set<String> result) {
+        if (idx == s.length()) {
+            if (remL == 0 && remR == 0) result.add(path.toString());
+            return;
+        }
+
+        char c = s.charAt(idx);
+        int len = path.length();
+
+        // Option 1: remove the current parenthesis if we still owe removals
+        if (c == '(' && remL > 0) {
+            dfs(s, idx + 1, openCount, closeCount, remL - 1, remR, path, result);
+        } else if (c == ')' && remR > 0) {
+            dfs(s, idx + 1, openCount, closeCount, remL, remR - 1, path, result);
+        }
+
+        // Option 2: keep the current character
+        path.append(c);
+        if (c != '(' && c != ')') {
+            dfs(s, idx + 1, openCount, closeCount, remL, remR, path, result);
+        } else if (c == '(') {
+            dfs(s, idx + 1, openCount + 1, closeCount, remL, remR, path, result);
+        } else if (closeCount < openCount) {
+            dfs(s, idx + 1, openCount, closeCount + 1, remL, remR, path, result);
+        }
+        path.setLength(len); // backtrack
+    }
+
+    /** Number of '(' and ')' that must be removed to make s balanced. */
+    private int[] countMinRemovals(String s) {
+        int left = 0, right = 0;
         for (char c : s.toCharArray()) {
-            if (c == '(') balance++;
+            if (c == '(') left++;
             else if (c == ')') {
-                if (balance == 0) return false;
-                balance--;
+                if (left > 0) left--;
+                else right++;
             }
         }
-        return balance == 0;
+        return new int[]{left, right};
     }
 }
