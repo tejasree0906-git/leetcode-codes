@@ -1,17 +1,13 @@
+import java.util.Arrays;
+
 class Solution {
     public int minimizeSum(int[] nums) {
-        int min1 = Integer.MAX_VALUE, min2 = Integer.MAX_VALUE, min3 = Integer.MAX_VALUE;
-        int max1 = Integer.MIN_VALUE, max2 = Integer.MIN_VALUE, max3 = Integer.MIN_VALUE;
-
-        for (int x : nums) {
-            if (x < min1) { min3 = min2; min2 = min1; min1 = x; }
-            else if (x < min2) { min3 = min2; min2 = x; }
-            else if (x < min3) { min3 = x; }
-
-            if (x > max1) { max3 = max2; max2 = max1; max1 = x; }
-            else if (x > max2) { max3 = max2; max2 = x; }
-            else if (x > max3) { max3 = x; }
+        Arrays.sort(nums);
+        int n = nums.length, ans = Integer.MAX_VALUE;
+        for (int left = 0; left <= 2; left++) {
+            int right = 2 - left;
+            ans = Math.min(ans, nums[n - 1 - right] - nums[left]);
         }
-        return Math.min(max1 - min3, Math.min(max2 - min2, max3 - min1));
+        return ans;
     }
 }
