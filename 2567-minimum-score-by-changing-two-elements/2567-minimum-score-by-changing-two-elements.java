@@ -1,23 +1,17 @@
-import java.util.PriorityQueue;
-import java.util.Collections;
-
 class Solution {
     public int minimizeSum(int[] nums) {
-        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder()); // keeps 3 smallest
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>();                           // keeps 3 largest
+        int min1 = Integer.MAX_VALUE, min2 = Integer.MAX_VALUE, min3 = Integer.MAX_VALUE;
+        int max1 = Integer.MIN_VALUE, max2 = Integer.MIN_VALUE, max3 = Integer.MIN_VALUE;
 
         for (int x : nums) {
-            maxHeap.offer(x);
-            if (maxHeap.size() > 3) maxHeap.poll();
-            minHeap.offer(x);
-            if (minHeap.size() > 3) minHeap.poll();
+            if (x < min1) { min3 = min2; min2 = min1; min1 = x; }
+            else if (x < min2) { min3 = min2; min2 = x; }
+            else if (x < min3) { min3 = x; }
+
+            if (x > max1) { max3 = max2; max2 = max1; max1 = x; }
+            else if (x > max2) { max3 = max2; max2 = x; }
+            else if (x > max3) { max3 = x; }
         }
-
-        int[] small = new int[3], large = new int[3];
-        for (int i = 2; i >= 0; i--) small[i] = maxHeap.poll(); // small[0] smallest
-        for (int i = 0; i < 3; i++) large[i] = minHeap.poll();  // large[2] largest
-
-        return Math.min(large[2] - small[2],
-               Math.min(large[1] - small[1], large[0] - small[0]));
+        return Math.min(max1 - min3, Math.min(max2 - min2, max3 - min1));
     }
 }
