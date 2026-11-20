@@ -28,6 +28,7 @@
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
+| [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
 | [3525-find-x-value-of-array-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3525-find-x-value-of-array-ii) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
@@ -44,6 +45,7 @@
 | [0032-longest-valid-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0032-longest-valid-parentheses) |
 | [0678-valid-parenthesis-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0678-valid-parenthesis-string) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
+| [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
 ## Segment Tree
 |  |
@@ -95,6 +97,7 @@
 | ------- |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
+| [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 ## Bracket Sequences
 |  |
 | ------- |
