@@ -1,21 +1,15 @@
+import java.util.*;
+
 class Solution {
     public int maxSelectedElements(int[] nums) {
-        int max = 0;
-        for (int x : nums) max = Math.max(max, x);
-        int[] cnt = new int[max + 2];
-        for (int x : nums) cnt[x]++;
-
-        int best = 1, pa = 0, pb = 0; // pa: run ending at v-1 using value v-1; pb: using v-2 raised
-        for (int v = 1; v <= max + 1; v++) {
-            int a = cnt[v] >= 1 ? 1 + Math.max(pa, pb) : 0;
-            int b = 0;
-            if (cnt[v - 1] >= 1) {
-                int prev = Math.max(pb, cnt[v - 1] >= 2 ? pa : 0);
-                b = 1 + prev;
-            }
-            best = Math.max(best, Math.max(a, b));
-            pa = a;
-            pb = b;
+        int[] a = nums.clone();
+        Arrays.sort(a);
+        int[] dp = new int[a[a.length - 1] + 3];
+        int best = 1;
+        for (int x : a) {
+            dp[x + 1] = Math.max(dp[x + 1], dp[x] + 1);
+            dp[x] = Math.max(dp[x], dp[x - 1] + 1);
+            best = Math.max(best, Math.max(dp[x], dp[x + 1]));
         }
         return best;
     }
