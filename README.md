@@ -16,6 +16,7 @@
 | [1190-reverse-substrings-between-each-pair-of-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1190-reverse-substrings-between-each-pair-of-parentheses) |
 | [1614-maximum-nesting-depth-of-the-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1614-maximum-nesting-depth-of-the-parentheses) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
+| [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
 ## Simulation
 |  |
@@ -29,6 +30,7 @@
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
+| [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
 | [3525-find-x-value-of-array-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3525-find-x-value-of-array-ii) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
@@ -57,6 +59,7 @@
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
+| [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 ## Binary Search
 |  |
 | ------- |
@@ -121,4 +124,12 @@
 | [0678-valid-parenthesis-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0678-valid-parenthesis-string) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0921-minimum-add-to-make-parentheses-valid) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
+## Tree
+|  |
+| ------- |
+| [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
+## Depth-First Search
+|  |
+| ------- |
+| [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 <!---LeetCode Topics End-->
