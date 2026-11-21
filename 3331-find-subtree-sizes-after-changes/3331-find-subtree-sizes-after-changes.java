@@ -7,30 +7,28 @@ class Solution {
         for (int i = 0; i < n; i++) ch[i] = new ArrayList<>();
         for (int x = 1; x < n; x++) ch[parent[x]].add(x);
 
-        int[] np = parent.clone();
-        int[] last = new int[26];                    // closest ancestor per letter
-        Arrays.fill(last, -1);
-        find(0, ch, s, last, np);
+        Deque<Integer>[] st = new Deque[26];         // stack of ancestors for each letter
+        for (int i = 0; i < 26; i++) st[i] = new ArrayDeque<>();
 
-        List<Integer>[] nch = new List[n];
-        for (int i = 0; i < n; i++) nch[i] = new ArrayList<>();
-        for (int x = 1; x < n; x++) nch[np[x]].add(x);
+        int[] np = parent.clone(), order = new int[n], idx = new int[n];
+        int cnt = 0;
+        Deque<Integer> stack = new ArrayDeque<>();
+        stack.push(0);
+        while (!stack.isEmpty()) {
+            int u = stack.peek(), c = s.charAt(u) - 'a';
+            if (idx[u] == 0) {                       // enter
+                if (u != 0 && !st[c].isEmpty()) np[u] = st[c].peek();
+                st[c].push(u);
+                order[cnt++] = u;
+            }
+            if (idx[u] < ch[u].size()) stack.push(ch[u].get(idx[u]++));
+            else { st[c].pop(); stack.pop(); }       // exit
+        }
+
         int[] ans = new int[n];
-        size(0, nch, ans);
+        Arrays.fill(ans, 1);
+        for (int i = n - 1; i > 0; i--)              // descendants come later in preorder
+            ans[np[order[i]]] += ans[order[i]];
         return ans;
-    }
-
-    private void find(int u, List<Integer>[] ch, String s, int[] last, int[] np) {
-        int c = s.charAt(u) - 'a', saved = last[c];
-        if (u != 0 && saved != -1) np[u] = saved;
-        last[c] = u;
-        for (int v : ch[u]) find(v, ch, s, last, np);
-        last[c] = saved;                             // backtrack
-    }
-
-    private int size(int u, List<Integer>[] ch, int[] ans) {
-        int sz = 1;
-        for (int c : ch[u]) sz += size(c, ch, ans);
-        return ans[u] = sz;
     }
 }
