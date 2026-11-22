@@ -1,7 +1,11 @@
-// 1. Contains "ba" check — O(n)
-// If any 'b' is immediately followed by 'a', order is broken (and vice versa, any violation implies a "ba" substring).
+// 2. Single pass with a flag — O(n), O(1) space
 class Solution {
     public boolean checkString(String s) {
-        return !s.contains("ba");
+        boolean seenB = false;
+        for (char c : s.toCharArray()) {
+            if (c == 'b') seenB = true;
+            else if (seenB) return false; // 'a' after a 'b'
+        }
+        return true;
     }
 }
