@@ -1,12 +1,7 @@
-// 5. Compare with sorted string — O(n log n)
-// A valid string is already in sorted order ("a" < "b").
-import java.util.Arrays;
-
+// 1. Contains "ba" check — O(n)
+// If any 'b' is immediately followed by 'a', order is broken (and vice versa, any violation implies a "ba" substring).
 class Solution {
     public boolean checkString(String s) {
-        char[] arr = s.toCharArray();
-        char[] sorted = arr.clone();
-        Arrays.sort(sorted);
-        return Arrays.equals(arr, sorted);
+        return !s.contains("ba");
     }
 }
