@@ -1,10 +1,8 @@
-// 3. Adjacent-pair comparison — O(n)
-// Order is valid iff no position has s[i] > s[i+1] ('b' > 'a').
+// 4. Index comparison: last 'a' must come before first 'b' — O(n)
 class Solution {
     public boolean checkString(String s) {
-        for (int i = 0; i < s.length() - 1; i++) {
-            if (s.charAt(i) > s.charAt(i + 1)) return false;
-        }
-        return true;
+        int lastA = s.lastIndexOf('a');
+        int firstB = s.indexOf('b');
+        return lastA == -1 || firstB == -1 || lastA < firstB;
     }
 }
