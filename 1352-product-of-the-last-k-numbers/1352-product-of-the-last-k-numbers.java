@@ -1,19 +1,28 @@
 class ProductOfNumbers {
-    private List<Integer> list = new ArrayList<>();
+    private Deque<Integer> prefix = new ArrayDeque<>();
+    private int sinceZero = 0; // numbers added since last zero
 
-    public ProductOfNumbers() {}
+    public ProductOfNumbers() {
+        prefix.addLast(1);
+    }
 
     public void add(int num) {
-        list.add(num);
+        if (num == 0) {
+            prefix.clear();
+            prefix.addLast(1);
+            sinceZero = 0;
+        } else {
+            prefix.addLast(prefix.peekLast() * num);
+            sinceZero++;
+        }
     }
 
     public int getProduct(int k) {
-        int product = 1;
-        int n = list.size();
-        for (int i = n - k; i < n; i++) {
-            product *= list.get(i);
-            if (product == 0) return 0; // early exit
-        }
-        return product;
+        if (k > sinceZero) return 0;
+        Iterator<Integer> it = prefix.descendingIterator();
+        int last = it.next();
+        int target = 0;
+        for (int i = 0; i < k; i++) target = it.next();
+        return last / target;
     }
 }
