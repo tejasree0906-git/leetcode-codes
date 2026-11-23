@@ -1,23 +1,23 @@
 class ProductOfNumbers {
-    private int[] prefix = new int[40_002];
-    private int size;
+    private List<Integer> prefix;
 
     public ProductOfNumbers() {
-        prefix[0] = 1;
-        size = 1;
+        prefix = new ArrayList<>();
+        prefix.add(1);
     }
 
     public void add(int num) {
         if (num == 0) {
-            size = 1; // logical reset
+            prefix.clear();
+            prefix.add(1);
         } else {
-            prefix[size] = prefix[size - 1] * num;
-            size++;
+            prefix.add(prefix.get(prefix.size() - 1) * num);
         }
     }
 
     public int getProduct(int k) {
-        if (k >= size) return 0;
-        return prefix[size - 1] / prefix[size - 1 - k];
+        int n = prefix.size();
+        if (k >= n) return 0; // window includes a zero
+        return prefix.get(n - 1) / prefix.get(n - 1 - k);
     }
 }
