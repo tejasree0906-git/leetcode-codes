@@ -1,24 +1,19 @@
 class ProductOfNumbers {
-    private List<Integer> prefix = new ArrayList<>();
-    private int lastZero = -1; // stream index of the last zero
-    private int count = 0;     // total numbers added
+    private List<Integer> list = new ArrayList<>();
 
-    public ProductOfNumbers() {
-        prefix.add(1);
-    }
+    public ProductOfNumbers() {}
 
     public void add(int num) {
-        if (num == 0) {
-            lastZero = count;
-            prefix.add(1); // restart the running product
-        } else {
-            prefix.add(prefix.get(prefix.size() - 1) * num);
-        }
-        count++;
+        list.add(num);
     }
 
     public int getProduct(int k) {
-        if (count - k <= lastZero) return 0; // window covers the last zero
-        return prefix.get(count) / prefix.get(count - k);
+        int product = 1;
+        int n = list.size();
+        for (int i = n - k; i < n; i++) {
+            product *= list.get(i);
+            if (product == 0) return 0; // early exit
+        }
+        return product;
     }
 }
