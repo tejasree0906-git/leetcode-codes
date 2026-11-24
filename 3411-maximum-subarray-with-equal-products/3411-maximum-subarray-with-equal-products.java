@@ -1,19 +1,27 @@
 class Solution {
-    private int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+    private static final int[] PRIMES = {2, 3, 5, 7};
 
     public int maxLength(int[] nums) {
-        int n = nums.length, ans = 2;
-        for (int i = 0; i < n; i++) {
-            long prod = nums[i];
-            int g = nums[i], l = nums[i];
-            for (int j = i + 1; j < n; j++) {
-                prod *= nums[j];
-                g = gcd(g, nums[j]);
-                l = l / gcd(l, nums[j]) * nums[j];
-                if (prod != (long) l * g) break;
-                ans = Math.max(ans, j - i + 1);
+        int[] cnt = new int[4];
+        int left = 0, ans = 2;
+        for (int right = 0; right < nums.length; right++) {
+            while (!canAdd(nums[right], cnt)) {
+                update(nums[left++], cnt, -1);
             }
+            update(nums[right], cnt, 1);
+            ans = Math.max(ans, right - left + 1);
         }
         return ans;
+    }
+
+    private boolean canAdd(int x, int[] cnt) {
+        for (int p = 0; p < 4; p++)
+            if (x % PRIMES[p] == 0 && cnt[p] > 0) return false;
+        return true;
+    }
+
+    private void update(int x, int[] cnt, int d) {
+        for (int p = 0; p < 4; p++)
+            if (x % PRIMES[p] == 0) cnt[p] += d;
     }
 }
