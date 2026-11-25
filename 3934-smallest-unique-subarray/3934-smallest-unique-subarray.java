@@ -2,50 +2,55 @@ import java.util.*;
 
 class Solution {
     public int smallestUniqueSubarray(int[] nums) {
-        int n = nums.length, sz = 1, last = 0;
-        int[] len = new int[2 * n + 1], link = new int[2 * n + 1], cnt = new int[2 * n + 1];
-        @SuppressWarnings("unchecked")
-        HashMap<Integer, Integer>[] nx = new HashMap[2 * n + 1];
-        nx[0] = new HashMap<>();
-        link[0] = -1;
+        int n = nums.length, mx = 0;
+        for (int v : nums) mx = Math.max(mx, v);
+        int[] sa = new int[n], rnk = new int[n], tmp = new int[n], sa2 = new int[n];
+        int[] cnt = new int[Math.max(mx + 1, n) + 1];
 
-        for (int c : nums) {
-            int cur = sz++;
-            len[cur] = len[last] + 1;
-            cnt[cur] = 1;
-            nx[cur] = new HashMap<>();
-            int p = last;
-            while (p != -1 && !nx[p].containsKey(c)) { nx[p].put(c, cur); p = link[p]; }
-            if (p == -1) link[cur] = 0;
-            else {
-                int q = nx[p].get(c);
-                if (len[p] + 1 == len[q]) link[cur] = q;
-                else {
-                    int cl = sz++;
-                    len[cl] = len[p] + 1;
-                    nx[cl] = new HashMap<>(nx[q]);
-                    link[cl] = link[q];
-                    while (p != -1 && nx[p].get(c) == q) { nx[p].put(c, cl); p = link[p]; }
-                    link[q] = link[cur] = cl;
-                }
+        for (int i = 0; i < n; i++) cnt[nums[i]]++;
+        for (int i = 1; i <= mx; i++) cnt[i] += cnt[i - 1];
+        for (int i = n - 1; i >= 0; i--) sa[--cnt[nums[i]]] = i;
+        rnk[sa[0]] = 0;
+        for (int i = 1; i < n; i++)
+            rnk[sa[i]] = rnk[sa[i - 1]] + (nums[sa[i]] != nums[sa[i - 1]] ? 1 : 0);
+        int classes = rnk[sa[n - 1]] + 1;
+
+        for (int k = 1; k < n && classes < n; k <<= 1) {
+            int p = 0;
+            for (int i = n - k; i < n; i++) sa2[p++] = i;
+            for (int i = 0; i < n; i++) if (sa[i] >= k) sa2[p++] = sa[i] - k;
+            Arrays.fill(cnt, 0, classes + 1, 0);
+            for (int i = 0; i < n; i++) cnt[rnk[i]]++;
+            for (int i = 1; i < classes; i++) cnt[i] += cnt[i - 1];
+            for (int i = n - 1; i >= 0; i--) sa[--cnt[rnk[sa2[i]]]] = sa2[i];
+            tmp[sa[0]] = 0;
+            for (int i = 1; i < n; i++) {
+                int a = sa[i - 1], b = sa[i];
+                int ra = a + k < n ? rnk[a + k] : -1;
+                int rb = b + k < n ? rnk[b + k] : -1;
+                tmp[b] = tmp[a] + ((rnk[a] == rnk[b] && ra == rb) ? 0 : 1);
             }
-            last = cur;
+            int[] t = rnk; rnk = tmp; tmp = t;
+            classes = rnk[sa[n - 1]] + 1;
         }
 
-        // propagate endpos counts, longest states first
-        int[] bucket = new int[n + 2];
-        for (int i = 0; i < sz; i++) bucket[len[i]]++;
-        for (int i = 1; i <= n; i++) bucket[i] += bucket[i - 1];
-        int[] order = new int[sz];
-        for (int i = sz - 1; i >= 0; i--) order[--bucket[len[i]]] = i;
-        for (int i = sz - 1; i > 0; i--) {
-            int v = order[i];
-            cnt[link[v]] += cnt[v];
+        // Kasai: lcp[r] = LCP(sa[r-1], sa[r])
+        int[] rank = new int[n], lcp = new int[n + 1];
+        for (int i = 0; i < n; i++) rank[sa[i]] = i;
+        for (int i = 0, h = 0; i < n; i++) {
+            if (rank[i] > 0) {
+                int j = sa[rank[i] - 1];
+                while (i + h < n && j + h < n && nums[i + h] == nums[j + h]) h++;
+                lcp[rank[i]] = h;
+                if (h > 0) h--;
+            } else h = 0;
         }
 
         int ans = n;
-        for (int v = 1; v < sz; v++)
-            if (cnt[v] == 1) ans = Math.min(ans, len[link[v]] + 1);
+        for (int r = 0; r < n; r++) {
+            int need = Math.max(r > 0 ? lcp[r] : 0, r + 1 < n ? lcp[r + 1] : 0) + 1;
+            if (need <= n - sa[r]) ans = Math.min(ans, need);
+        }
         return ans;
     }
 }
