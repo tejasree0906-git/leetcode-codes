@@ -11,15 +11,19 @@ class Solution {
         return r >= MOD ? r - MOD : r;
     }
 
-    long get(int i, int L) {
-        long r = h[i + L] - mul(h[i], pw[L]);
-        return r < 0 ? r + MOD : r;
-    }
-
     boolean has(int L, int n) {
-        Map<Long, Integer> cnt = new HashMap<>();
-        for (int i = 0; i + L <= n; i++) cnt.merge(get(i, L), 1, Integer::sum);
-        for (int c : cnt.values()) if (c == 1) return true;
+        int m = n - L + 1;
+        long[] a = new long[m];
+        for (int i = 0; i < m; i++) {
+            long r = h[i + L] - mul(h[i], pw[L]);
+            a[i] = r < 0 ? r + MOD : r;
+        }
+        Arrays.sort(a);
+        for (int i = 0; i < m; i++) {
+            boolean samePrev = i > 0 && a[i] == a[i - 1];
+            boolean sameNext = i + 1 < m && a[i] == a[i + 1];
+            if (!samePrev && !sameNext) return true;
+        }
         return false;
     }
 
