@@ -1,10 +1,9 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        int take = 10, moves = 0;
-        while (n >= take && take > 0) {
-            n -= take--;
-            moves++;
-        }
-        return moves % 2 == 1; // odd number of moves made, so Bob is stuck
+        return play(n, 10, true);
+    }
+    private boolean play(int n, int take, boolean aliceTurn) {
+        if (take == 0 || n < take) return !aliceTurn; // current player loses
+        return play(n - take, take - 1, !aliceTurn);
     }
 }
