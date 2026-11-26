@@ -1,13 +1,14 @@
+import java.util.stream.IntStream;
+
 class Solution {
     public boolean canAliceWin(int n) {
-        // n: 1-9 -> F, 10-18 -> T, 19-26 -> F, 27-33 -> T, 34-39 -> F, 40-44 -> T, 45-48 -> F, 49-50 -> T
-        if (n < 10) return false;
-        if (n < 19) return true;
-        if (n < 27) return false;
-        if (n < 34) return true;
-        if (n < 40) return false;
-        if (n < 45) return true;
-        if (n < 49) return false;
-        return true;
+        int moves = (int) IntStream.rangeClosed(1, 10)
+            .map(i -> 10 - i + 1)        // take values: 10, 9, ..., 1
+            .boxed()
+            .reduce(new int[]{n, 0}, (st, t) -> {
+                if (st[0] >= t && st[1] == (10 - t)) { st[0] -= t; st[1]++; }
+                return st;
+            }, (a, b) -> a)[1];
+        return moves % 2 == 1;
     }
 }
