@@ -1,12 +1,10 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        int take = 10;
-        boolean alice = true;
+        int take = 10, moves = 0;
         while (n >= take && take > 0) {
-            n -= take;
-            take--;
-            alice = !alice;
+            n -= take--;
+            moves++;
         }
-        return !alice; // the player who just failed to move is the loser
+        return moves % 2 == 1; // odd number of moves made, so Bob is stuck
     }
 }
