@@ -1,9 +1,13 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        return play(n, 10, true);
-    }
-    private boolean play(int n, int take, boolean aliceTurn) {
-        if (take == 0 || n < take) return !aliceTurn; // current player loses
-        return play(n - take, take - 1, !aliceTurn);
+        // Cumulative stones needed: 10, 19, 27, 34, 40, 45, 49, 52, 54, 55
+        // Alice wins if the number of completed moves is odd.
+        int[] cum = {10, 19, 27, 34, 40, 45, 49, 52, 54, 55};
+        int moves = 0;
+        for (int c : cum) {
+            if (n >= c) moves++;
+            else break;
+        }
+        return moves % 2 == 1;
     }
 }
