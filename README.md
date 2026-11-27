@@ -39,6 +39,7 @@
 | [3525-find-x-value-of-array-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3525-find-x-value-of-array-ii) |
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
+| [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
 ## Math
 |  |
 | ------- |
@@ -57,6 +58,7 @@
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
+| [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
 ## Segment Tree
 |  |
 | ------- |
@@ -136,6 +138,7 @@
 | [0678-valid-parenthesis-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0678-valid-parenthesis-string) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0921-minimum-add-to-make-parentheses-valid) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
+| [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
 ## Tree
 |  |
 | ------- |
