@@ -1,22 +1,34 @@
+import java.util.*;
+
 class Solution {
+    int n, minP;
+    int[] price, val;
+    int[][] memo;
+
     public int maximumSaleItems(int[][] items, int budget) {
-        int n = items.length, minP = Integer.MAX_VALUE;
-        int[] gain = new int[n];
+        n = items.length;
+        price = new int[n];
+        val = new int[n];
+        minP = Integer.MAX_VALUE;
         for (int i = 0; i < n; i++) {
-            minP = Math.min(minP, items[i][1]);
+            price[i] = items[i][1];
+            minP = Math.min(minP, price[i]);
+            int g = 0;
             for (int j = 0; j < n; j++)
-                if (j != i && items[j][0] % items[i][0] == 0) gain[i]++;
+                if (j != i && items[j][0] % items[i][0] == 0) g++;
+            val[i] = 1 + g;
         }
-        int[][] dp = new int[n + 1][budget + 1];
-        for (int i = 1; i <= n; i++) {
-            int p = items[i - 1][1], val = 1 + gain[i - 1];
-            for (int b = 0; b <= budget; b++) {
-                dp[i][b] = dp[i - 1][b];
-                if (b >= p) dp[i][b] = Math.max(dp[i][b], dp[i - 1][b - p] + val);
-            }
-        }
-        int ans = 0;
-        for (int s = 0; s <= budget; s++) ans = Math.max(ans, dp[n][s] + (budget - s) / minP);
-        return ans;
+        memo = new int[n][budget + 1];
+        for (int[] row : memo) Arrays.fill(row, -1);
+        return solve(0, budget);
+    }
+
+    private int solve(int i, int rem) {
+        if (i == n) return rem / minP;
+        if (memo[i][rem] != -1) return memo[i][rem];
+        int best = solve(i + 1, rem);
+        if (rem >= price[i])
+            best = Math.max(best, val[i] + solve(i + 1, rem - price[i]));
+        return memo[i][rem] = best;
     }
 }
