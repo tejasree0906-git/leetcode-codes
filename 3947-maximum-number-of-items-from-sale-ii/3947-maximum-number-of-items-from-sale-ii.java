@@ -11,15 +11,15 @@ class Solution {
             for (int m = f; m <= n; m += f) s += cnt[m];
             g[f] = s - 1;
         }
-        long[] key = new long[n];
-        for (int i = 0; i < n; i++) key[i] = ((long) items[i][1] << 17) | i;
-        Arrays.sort(key);
-        long m = key[0] >> 17, rem = budget, a = 0;
-        for (long k : key) {
-            long p = k >> 17;
-            int i = (int) (k & ((1 << 17) - 1));
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+        long m = Long.MAX_VALUE;
+        for (int[] it : items) { pq.offer(it); m = Math.min(m, it[1]); }
+        long rem = budget, a = 0;
+        while (!pq.isEmpty()) {
+            int[] it = pq.poll();
+            long p = it[1];
             if (p >= 2 * m) break;
-            long gi = g[items[i][0]], t = Math.min(gi, rem / p);
+            long gi = g[it[0]], t = Math.min(gi, rem / p);
             a += t; rem -= t * p;
             if (t < gi) break;
         }
