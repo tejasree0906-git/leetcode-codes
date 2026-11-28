@@ -11,18 +11,15 @@ class Solution {
             for (int m = f; m <= n; m += f) s += cnt[m];
             g[f] = s - 1;
         }
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
-        long m = Long.MAX_VALUE;
-        for (int[] it : items) { pq.offer(it); m = Math.min(m, it[1]); }
-        long rem = budget, a = 0;
-        while (!pq.isEmpty()) {
-            int[] it = pq.poll();
-            long p = it[1];
-            if (p >= 2 * m) break;
-            long gi = g[it[0]], t = Math.min(gi, rem / p);
+        int[][] s = items.clone();
+        Arrays.sort(s, (a, b) -> Integer.compare(a[1], b[1]));
+        long m = s[0][1], rem = budget, a = 0, best = rem / m;
+        for (int[] it : s) {
+            long p = it[1], gi = g[it[0]], t = Math.min(gi, rem / p);
             a += t; rem -= t * p;
+            best = Math.max(best, 2 * a + rem / m);
             if (t < gi) break;
         }
-        return (int) (2 * a + rem / m);
+        return (int) best;
     }
 }
