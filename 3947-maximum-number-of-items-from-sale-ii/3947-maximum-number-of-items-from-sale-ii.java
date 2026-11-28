@@ -11,15 +11,16 @@ class Solution {
             for (int m = f; m <= n; m += f) s += cnt[m];
             g[f] = s - 1;
         }
-        int[][] s = items.clone();
-        Arrays.sort(s, (a, b) -> Integer.compare(a[1], b[1]));
-        long m = s[0][1], rem = budget, a = 0, best = rem / m;
-        for (int[] it : s) {
-            long p = it[1], gi = g[it[0]], t = Math.min(gi, rem / p);
+        TreeMap<Integer, Long> units = new TreeMap<>();
+        for (int[] it : items) units.merge(it[1], g[it[0]], Long::sum);
+        long m = units.firstKey(), rem = budget, a = 0;
+        for (Map.Entry<Integer, Long> e : units.entrySet()) {
+            long p = e.getKey();
+            if (p >= 2 * m) break;
+            long c = e.getValue(), t = Math.min(c, rem / p);
             a += t; rem -= t * p;
-            best = Math.max(best, 2 * a + rem / m);
-            if (t < gi) break;
+            if (t < c) break;
         }
-        return (int) best;
+        return (int) (2 * a + rem / m);
     }
 }
