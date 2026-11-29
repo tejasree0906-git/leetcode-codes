@@ -2,29 +2,25 @@ import java.util.*;
 
 class Solution {
     public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
-        int[] comp = new int[n];
-        List<Integer>[] members = new List[n];
-        Set<Integer>[] banned = new HashSet[n];
-        for (int i = 0; i < n; i++) {
-            comp[i] = i;
-            members[i] = new ArrayList<>(List.of(i));
-            banned[i] = new HashSet<>();
-        }
-        for (int[] r : restrictions) { banned[r[0]].add(r[1]); banned[r[1]].add(r[0]); }
-
+        List<Integer>[] g = new List[n];
+        for (int i = 0; i < n; i++) g[i] = new ArrayList<>();
         boolean[] res = new boolean[requests.length];
         for (int i = 0; i < requests.length; i++) {
-            int a = comp[requests[i][0]], b = comp[requests[i][1]];
-            if (a == b) { res[i] = true; continue; }
-            if (members[a].size() < members[b].size()) { int t = a; a = b; b = t; }
-            boolean ok = true;
-            for (int m : members[b]) if (banned[a].contains(m)) { ok = false; break; }
-            if (ok) {
-                for (int m : members[b]) { comp[m] = a; members[a].add(m); }
-                banned[a].addAll(banned[b]);
-                members[b].clear(); banned[b].clear();
-                res[i] = true;
+            int u = requests[i][0], v = requests[i][1];
+            g[u].add(v); g[v].add(u);
+
+            boolean[] vis = new boolean[n];
+            Deque<Integer> st = new ArrayDeque<>();
+            st.push(u); vis[u] = true;
+            while (!st.isEmpty()) {
+                int x = st.pop();
+                for (int y : g[x]) if (!vis[y]) { vis[y] = true; st.push(y); }
             }
+            boolean ok = true;
+            for (int[] r : restrictions) if (vis[r[0]] && vis[r[1]]) { ok = false; break; }
+
+            if (ok) res[i] = true;
+            else { g[u].remove(g[u].size() - 1); g[v].remove(g[v].size() - 1); }
         }
         return res;
     }
