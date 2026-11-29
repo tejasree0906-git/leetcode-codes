@@ -182,4 +182,12 @@
 |  |
 | ------- |
 | [3947-maximum-number-of-items-from-sale-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3947-maximum-number-of-items-from-sale-ii) |
+## Union-Find
+|  |
+| ------- |
+| [2076-process-restricted-friend-requests](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2076-process-restricted-friend-requests) |
+## Graph Theory
+|  |
+| ------- |
+| [2076-process-restricted-friend-requests](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2076-process-restricted-friend-requests) |
 <!---LeetCode Topics End-->
