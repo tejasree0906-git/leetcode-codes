@@ -2,25 +2,21 @@ import java.util.*;
 
 class Solution {
     public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
-        List<Integer>[] g = new List[n];
-        for (int i = 0; i < n; i++) g[i] = new ArrayList<>();
+        int[] comp = new int[n];
+        for (int i = 0; i < n; i++) comp[i] = i;
         boolean[] res = new boolean[requests.length];
         for (int i = 0; i < requests.length; i++) {
-            int u = requests[i][0], v = requests[i][1];
-            g[u].add(v); g[v].add(u);
-
-            boolean[] vis = new boolean[n];
-            Deque<Integer> st = new ArrayDeque<>();
-            st.push(u); vis[u] = true;
-            while (!st.isEmpty()) {
-                int x = st.pop();
-                for (int y : g[x]) if (!vis[y]) { vis[y] = true; st.push(y); }
-            }
+            int cu = comp[requests[i][0]], cv = comp[requests[i][1]];
+            if (cu == cv) { res[i] = true; continue; }
             boolean ok = true;
-            for (int[] r : restrictions) if (vis[r[0]] && vis[r[1]]) { ok = false; break; }
-
-            if (ok) res[i] = true;
-            else { g[u].remove(g[u].size() - 1); g[v].remove(g[v].size() - 1); }
+            for (int[] r : restrictions) {
+                int a = comp[r[0]], b = comp[r[1]];
+                if ((a == cu && b == cv) || (a == cv && b == cu)) { ok = false; break; }
+            }
+            if (ok) {
+                for (int j = 0; j < n; j++) if (comp[j] == cv) comp[j] = cu;
+                res[i] = true;
+            }
         }
         return res;
     }
