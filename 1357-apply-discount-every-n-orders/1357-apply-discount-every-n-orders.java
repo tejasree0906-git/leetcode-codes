@@ -1,21 +1,18 @@
-import java.util.*;
-
 class Cashier {
     private final int n, discount;
-    private final Map<Integer, Integer> price = new HashMap<>();
+    private final int[] price = new int[201];   // product ids are 1..200
     private int count = 0;
 
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
         this.discount = discount;
-        for (int i = 0; i < products.length; i++) price.put(products[i], prices[i]);
+        for (int i = 0; i < products.length; i++) price[products[i]] = prices[i];
     }
 
     public double getBill(int[] product, int[] amount) {
         count++;
-        double bill = 0;
-        for (int i = 0; i < product.length; i++) bill += price.get(product[i]) * amount[i];
-        if (count % n == 0) bill = bill * (100 - discount) / 100.0;
-        return bill;
+        long bill = 0;
+        for (int i = 0; i < product.length; i++) bill += (long) price[product[i]] * amount[i];
+        return count % n == 0 ? bill * (100 - discount) / 100.0 : bill;
     }
 }
