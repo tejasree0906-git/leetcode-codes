@@ -1,18 +1,19 @@
 class Cashier {
-    private final int n, discount;
-    private final int[] price = new int[201];   // product ids are 1..200
-    private int count = 0;
+    private final int n;
+    private final double factor;                // precomputed (100 - discount) / 100
+    private final int[] price = new int[201];
+    private int seen = 0;                       // customers since last discount
 
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
-        this.discount = discount;
+        this.factor = (100 - discount) / 100.0;
         for (int i = 0; i < products.length; i++) price[products[i]] = prices[i];
     }
 
     public double getBill(int[] product, int[] amount) {
-        count++;
-        long bill = 0;
-        for (int i = 0; i < product.length; i++) bill += (long) price[product[i]] * amount[i];
-        return count % n == 0 ? bill * (100 - discount) / 100.0 : bill;
+        double bill = 0;
+        for (int i = 0; i < product.length; i++) bill += price[product[i]] * amount[i];
+        if (++seen == n) { seen = 0; bill *= factor; }
+        return bill;
     }
 }
