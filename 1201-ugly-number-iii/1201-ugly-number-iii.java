@@ -1,34 +1,34 @@
 class Solution {
-    public int nthUglyNumber(int n, int a, int b, int c) {
-        long A = a, B = b, C = c;
-        long ab = lcm(A, B), bc = lcm(B, C), ac = lcm(A, C);
-        long abc = lcm(ab, C);
-
-        long lo = 1;
-        long hi = (long) n * Math.min(A, Math.min(B, C));
-        while (lo < hi) {
-            long mid = (lo + hi) >>> 1;
-            if (count(mid, A, B, C, ab, bc, ac, abc) >= n) hi = mid;
-            else lo = mid + 1;
-        }
-        return (int) lo;
-    }
-
-    private long count(long x, long a, long b, long c,
-                       long ab, long bc, long ac, long abc) {
-        return x / a + x / b + x / c - x / ab - x / bc - x / ac + x / abc;
-    }
-
     private long gcd(long x, long y) {
-        while (y != 0) {
-            long t = x % y;
-            x = y;
-            y = t;
-        }
-        return x;
+        return y == 0 ? x : gcd(y, x % y);
     }
 
     private long lcm(long x, long y) {
         return x / gcd(x, y) * y;
+    }
+
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        long[] v = {a, b, c};
+        long[] l = new long[8];          // l[mask] = lcm of chosen numbers
+        for (int mask = 1; mask < 8; mask++) {
+            long cur = 1;
+            for (int i = 0; i < 3; i++) {
+                if ((mask & (1 << i)) != 0) cur = lcm(cur, v[i]);
+            }
+            l[mask] = cur;
+        }
+
+        long lo = 1, hi = 2_000_000_000L;
+        while (lo < hi) {
+            long mid = lo + (hi - lo) / 2;
+            long cnt = 0;
+            for (int mask = 1; mask < 8; mask++) {
+                long term = mid / l[mask];
+                cnt += (Integer.bitCount(mask) % 2 == 1) ? term : -term;
+            }
+            if (cnt >= n) hi = mid;
+            else lo = mid + 1;
+        }
+        return (int) lo;
     }
 }
