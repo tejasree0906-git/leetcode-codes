@@ -8,27 +8,25 @@ class Solution {
     }
 
     public int nthUglyNumber(int n, int a, int b, int c) {
-        long[] v = {a, b, c};
-        long[] l = new long[8];          // l[mask] = lcm of chosen numbers
-        for (int mask = 1; mask < 8; mask++) {
-            long cur = 1;
-            for (int i = 0; i < 3; i++) {
-                if ((mask & (1 << i)) != 0) cur = lcm(cur, v[i]);
-            }
-            l[mask] = cur;
-        }
+        long A = a, B = b, C = c;
+        long ab = lcm(A, B), bc = lcm(B, C), ac = lcm(A, C);
+        long L = lcm(ab, C);                         // pattern repeats every L
 
-        long lo = 1, hi = 2_000_000_000L;
+        long perCycle = cnt(L, A, B, C, ab, bc, ac, L);   // ugly numbers in one cycle
+        long fullCycles = (n - 1) / perCycle;
+        long rem = (n - 1) % perCycle + 1;                // rank inside the cycle
+
+        long lo = 1, hi = L;
         while (lo < hi) {
             long mid = lo + (hi - lo) / 2;
-            long cnt = 0;
-            for (int mask = 1; mask < 8; mask++) {
-                long term = mid / l[mask];
-                cnt += (Integer.bitCount(mask) % 2 == 1) ? term : -term;
-            }
-            if (cnt >= n) hi = mid;
+            if (cnt(mid, A, B, C, ab, bc, ac, L) >= rem) hi = mid;
             else lo = mid + 1;
         }
-        return (int) lo;
+        return (int) (fullCycles * L + lo);
+    }
+
+    private long cnt(long x, long a, long b, long c,
+                     long ab, long bc, long ac, long abc) {
+        return x / a + x / b + x / c - x / ab - x / bc - x / ac + x / abc;
     }
 }
