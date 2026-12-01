@@ -4,20 +4,28 @@ class Solution {
         long ab = lcm(A, B), bc = lcm(B, C), ac = lcm(A, C);
         long abc = lcm(ab, C);
 
-        long lo = 1, hi = 2_000_000_000L;
+        long lo = 1;
+        long hi = (long) n * Math.min(A, Math.min(B, C));
         while (lo < hi) {
-            long mid = lo + (hi - lo) / 2;
-            long cnt = mid / A + mid / B + mid / C
-                     - mid / ab - mid / bc - mid / ac
-                     + mid / abc;
-            if (cnt >= n) hi = mid;
+            long mid = (lo + hi) >>> 1;
+            if (count(mid, A, B, C, ab, bc, ac, abc) >= n) hi = mid;
             else lo = mid + 1;
         }
         return (int) lo;
     }
 
+    private long count(long x, long a, long b, long c,
+                       long ab, long bc, long ac, long abc) {
+        return x / a + x / b + x / c - x / ab - x / bc - x / ac + x / abc;
+    }
+
     private long gcd(long x, long y) {
-        return y == 0 ? x : gcd(y, x % y);
+        while (y != 0) {
+            long t = x % y;
+            x = y;
+            y = t;
+        }
+        return x;
     }
 
     private long lcm(long x, long y) {
