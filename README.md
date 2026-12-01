@@ -45,6 +45,7 @@
 ## Math
 |  |
 | ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 | [1352-product-of-the-last-k-numbers](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1352-product-of-the-last-k-numbers) |
 | [3360-stone-removal-game](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3360-stone-removal-game) |
 | [3411-maximum-subarray-with-equal-products](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3411-maximum-subarray-with-equal-products) |
@@ -77,6 +78,7 @@
 ## Binary Search
 |  |
 | ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
 ## Sliding Window
@@ -168,6 +170,7 @@
 ## Number Theory
 |  |
 | ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 | [3411-maximum-subarray-with-equal-products](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3411-maximum-subarray-with-equal-products) |
 ## Rolling Hash
 |  |
@@ -193,4 +196,24 @@
 |  |
 | ------- |
 | [2076-process-restricted-friend-requests](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2076-process-restricted-friend-requests) |
+## Combinatorics
+|  |
+| ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
+## Least Common Multiple
+|  |
+| ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
+## Euclidean Algorithm
+|  |
+| ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
+## Greatest Common Divisor
+|  |
+| ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
+## Inclusion-Exclusion Principle
+|  |
+| ------- |
+| [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 <!---LeetCode Topics End-->
