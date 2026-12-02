@@ -11,17 +11,20 @@ class Solution {
         for (int st = 0; st < n; st++) {
             if (seen[st]) continue;
             List<Integer> comp = new ArrayList<>();
-            Deque<Integer> stack = new ArrayDeque<>();
-            stack.push(st); seen[st] = true;
-            while (!stack.isEmpty()) {
-                int u = stack.pop(); comp.add(u);
-                for (int v : adj[u]) if (!seen[v]) { seen[v] = true; stack.push(v); }
+            Queue<Integer> q = new ArrayDeque<>();
+            q.offer(st); seen[st] = true;
+            while (!q.isEmpty()) {
+                int u = q.poll(); comp.add(u);
+                for (int v : adj[u]) if (!seen[v]) { seen[v] = true; q.offer(v); }
             }
             Collections.sort(comp);
-            char[] cs = new char[comp.size()];
-            for (int k = 0; k < cs.length; k++) cs[k] = s.charAt(comp.get(k));
-            Arrays.sort(cs);
-            for (int k = 0; k < cs.length; k++) r[comp.get(k)] = cs[k];
+            int[] cnt = new int[26];
+            for (int i : comp) cnt[s.charAt(i) - 'a']++;
+            int c = 0;
+            for (int i : comp) {
+                while (cnt[c] == 0) c++;
+                r[i] = (char) ('a' + c); cnt[c]--;
+            }
         }
         return new String(r);
     }
