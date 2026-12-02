@@ -14,6 +14,7 @@
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
 | [1111-maximum-nesting-depth-of-two-valid-parentheses-strings](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1111-maximum-nesting-depth-of-two-valid-parentheses-strings) |
 | [1190-reverse-substrings-between-each-pair-of-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1190-reverse-substrings-between-each-pair-of-parentheses) |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1614-maximum-nesting-depth-of-the-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1614-maximum-nesting-depth-of-the-parentheses) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
 | [2124-check-if-all-as-appears-before-all-bs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2124-check-if-all-as-appears-before-all-bs) |
@@ -27,6 +28,7 @@
 ## Array
 |  |
 | ------- |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1352-product-of-the-last-k-numbers](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1352-product-of-the-last-k-numbers) |
 | [1357-apply-discount-every-n-orders](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1357-apply-discount-every-n-orders) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
@@ -70,6 +72,7 @@
 |  |
 | ------- |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1357-apply-discount-every-n-orders](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1357-apply-discount-every-n-orders) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
@@ -114,10 +117,12 @@
 | ------- |
 | [0301-remove-invalid-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0301-remove-invalid-parentheses) |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 ## Sorting
 |  |
 | ------- |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3947-maximum-number-of-items-from-sale-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3947-maximum-number-of-items-from-sale-ii) |
@@ -153,6 +158,7 @@
 ## Depth-First Search
 |  |
 | ------- |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 ## Design
 |  |
@@ -191,6 +197,7 @@
 ## Union-Find
 |  |
 | ------- |
+| [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [2076-process-restricted-friend-requests](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2076-process-restricted-friend-requests) |
 ## Graph Theory
 |  |
