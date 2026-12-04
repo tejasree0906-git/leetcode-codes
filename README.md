@@ -20,6 +20,7 @@
 | [2124-check-if-all-as-appears-before-all-bs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2124-check-if-all-as-appears-before-all-bs) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
+| [3884-first-matching-character-from-both-ends](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3884-first-matching-character-from-both-ends) |
 ## Simulation
 |  |
 | ------- |
@@ -234,4 +235,8 @@
 |  |
 | ------- |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
+## Two Pointers
+|  |
+| ------- |
+| [3884-first-matching-character-from-both-ends](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3884-first-matching-character-from-both-ends) |
 <!---LeetCode Topics End-->
