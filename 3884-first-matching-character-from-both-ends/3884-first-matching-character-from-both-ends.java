@@ -1,11 +1,10 @@
-import java.util.stream.*;
-
 class Solution {
     public int firstMatchingIndex(String s) {
-        int n = s.length();
-        return IntStream.range(0, n)
-                .filter(i -> s.charAt(i) == s.charAt(n - i - 1))
-                .findFirst()
-                .orElse(-1);
+        return go(s, 0);
+    }
+
+    private int go(String s, int i) {
+        if (i == s.length()) return -1;
+        return s.charAt(i) == s.charAt(s.length() - i - 1) ? i : go(s, i + 1);
     }
 }
