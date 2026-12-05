@@ -1,11 +1,15 @@
+import java.util.*;
+
 class Solution {
     public String resultingString(String s) {
-        StringBuilder sb = new StringBuilder();
+        Deque<Character> st = new ArrayDeque<>();
         for (char c : s.toCharArray()) {
-            int n = sb.length();
-            if (n > 0 && ok(sb.charAt(n - 1), c)) sb.deleteCharAt(n - 1);
-            else sb.append(c);
+            if (!st.isEmpty() && ok(st.peek(), c)) st.pop();
+            else st.push(c);
         }
+        StringBuilder sb = new StringBuilder();
+        Iterator<Character> it = st.descendingIterator(); // bottom -> top
+        while (it.hasNext()) sb.append(it.next());
         return sb.toString();
     }
 
