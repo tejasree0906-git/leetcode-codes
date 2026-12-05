@@ -1,12 +1,12 @@
 class Solution {
     public String resultingString(String s) {
-        char[] st = new char[s.length()];
-        int top = 0;
+        StringBuilder sb = new StringBuilder();
         for (char c : s.toCharArray()) {
-            if (top > 0 && ok(st[top - 1], c)) top--;
-            else st[top++] = c;
+            int n = sb.length();
+            if (n > 0 && ok(sb.charAt(n - 1), c)) sb.deleteCharAt(n - 1);
+            else sb.append(c);
         }
-        return new String(st, 0, top);
+        return sb.toString();
     }
 
     private boolean ok(char a, char b) {
