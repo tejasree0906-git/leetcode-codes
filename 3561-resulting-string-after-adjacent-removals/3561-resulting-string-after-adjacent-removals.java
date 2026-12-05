@@ -1,16 +1,12 @@
-import java.util.*;
-
 class Solution {
     public String resultingString(String s) {
-        Deque<Character> st = new ArrayDeque<>();
-        for (char c : s.toCharArray()) {
-            if (!st.isEmpty() && ok(st.peek(), c)) st.pop();
-            else st.push(c);
+        char[] a = s.toCharArray();
+        int w = 0;
+        for (int r = 0; r < a.length; r++) {
+            if (w > 0 && ok(a[w - 1], a[r])) w--;
+            else a[w++] = a[r];
         }
-        StringBuilder sb = new StringBuilder();
-        Iterator<Character> it = st.descendingIterator(); // bottom -> top
-        while (it.hasNext()) sb.append(it.next());
-        return sb.toString();
+        return new String(a, 0, w);
     }
 
     private boolean ok(char a, char b) {
