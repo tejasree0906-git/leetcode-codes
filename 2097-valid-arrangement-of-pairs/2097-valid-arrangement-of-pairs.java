@@ -3,33 +3,43 @@ import java.util.*;
 class Solution {
     public int[][] validArrangement(int[][] pairs) {
         int m = pairs.length;
-        Map<Integer, Deque<Integer>> adj = new HashMap<>();
-        Map<Integer, Integer> deg = new HashMap<>();
-        for (int[] p : pairs) {
-            adj.computeIfAbsent(p[0], k -> new ArrayDeque<>()).add(p[1]);
-            deg.merge(p[0], 1, Integer::sum);
-            deg.merge(p[1], -1, Integer::sum);
-        }
-        int start = pairs[0][0];
-        for (Map.Entry<Integer, Integer> e : deg.entrySet()) {
-            if (e.getValue() == 1) { start = e.getKey(); break; }
-        }
-
-        Deque<Integer> stack = new ArrayDeque<>();
-        int[] path = new int[m + 1];
-        int idx = 0;
-        stack.push(start);
-        while (!stack.isEmpty()) {
-            int u = stack.peek();
-            Deque<Integer> q = adj.get(u);
-            if (q != null && !q.isEmpty()) stack.push(q.poll());
-            else path[idx++] = stack.pop();     // vertices in reverse order
-        }
-
-        int[][] ans = new int[m][2];
+        Map<Integer, Integer> id = new HashMap<>();
+        int[] from = new int[m], to = new int[m];
+        int cnt = 0;
         for (int i = 0; i < m; i++) {
-            ans[i][0] = path[m - i];
-            ans[i][1] = path[m - i - 1];
+            Integer a = id.get(pairs[i][0]);
+            if (a == null) { a = cnt++; id.put(pairs[i][0], a); }
+            Integer b = id.get(pairs[i][1]);
+            if (b == null) { b = cnt++; id.put(pairs[i][1], b); }
+            from[i] = a; to[i] = b;
+        }
+
+        int[] head = new int[cnt], nxt = new int[m], deg = new int[cnt];
+        Arrays.fill(head, -1);
+        for (int i = 0; i < m; i++) {
+            nxt[i] = head[from[i]];
+            head[from[i]] = i;
+            deg[from[i]]++;
+            deg[to[i]]--;
+        }
+        int start = from[0];
+        for (int v = 0; v < cnt; v++) if (deg[v] == 1) { start = v; break; }
+
+        int[] vs = new int[m + 1], es = new int[m + 1];
+        int sp = 0;
+        vs[sp] = start; es[sp] = -1; sp++;
+        int k = m;
+        int[][] ans = new int[m][];
+        while (sp > 0) {
+            int u = vs[sp - 1];
+            if (head[u] != -1) {
+                int e = head[u];
+                head[u] = nxt[e];
+                vs[sp] = to[e]; es[sp] = e; sp++;
+            } else {
+                sp--;
+                if (es[sp] != -1) ans[--k] = pairs[es[sp]];   // fill from the end, no reverse needed
+            }
         }
         return ans;
     }
