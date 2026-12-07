@@ -17,6 +17,7 @@
 | [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1614-maximum-nesting-depth-of-the-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1614-maximum-nesting-depth-of-the-parentheses) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
+| [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2124-check-if-all-as-appears-before-all-bs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2124-check-if-all-as-appears-before-all-bs) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
@@ -64,6 +65,7 @@
 | [0022-generate-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0022-generate-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0032-longest-valid-parentheses) |
 | [0678-valid-parenthesis-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0678-valid-parenthesis-string) |
+| [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3524-find-x-value-of-array-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3524-find-x-value-of-array-i) |
@@ -154,6 +156,7 @@
 | ------- |
 | [0678-valid-parenthesis-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0678-valid-parenthesis-string) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0921-minimum-add-to-make-parentheses-valid) |
+| [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
 | [3947-maximum-number-of-items-from-sale-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3947-maximum-number-of-items-from-sale-ii) |
