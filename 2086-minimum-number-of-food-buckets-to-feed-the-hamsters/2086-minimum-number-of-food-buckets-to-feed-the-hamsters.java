@@ -1,18 +1,19 @@
 class Solution {
     public int minimumBuckets(String hamsters) {
-        char[] a = hamsters.toCharArray();
-        int n = a.length, count = 0;
-        for (int i = 0; i < n; i++) {
-            if (a[i] != 'H') continue;
-            if (i > 0 && a[i - 1] == 'B') continue;      // already fed from left
-            if (i + 1 < n && a[i + 1] == '.') {           // prefer right bucket
-                a[i + 1] = 'B';
-                count++;
-            } else if (i > 0 && a[i - 1] == '.') {        // fallback: left bucket
-                a[i - 1] = 'B';
-                count++;
+        int n = hamsters.length(), count = 0, i = 0;
+        while (i < n) {
+            if (hamsters.charAt(i) == 'H') {
+                if (i + 1 < n && hamsters.charAt(i + 1) == '.') {
+                    count++;
+                    i += 3;                               // bucket at i+1 feeds i and i+2
+                } else if (i > 0 && hamsters.charAt(i - 1) == '.') {
+                    count++;
+                    i++;
+                } else {
+                    return -1;
+                }
             } else {
-                return -1;
+                i++;
             }
         }
         return count;
