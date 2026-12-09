@@ -1,17 +1,22 @@
+import java.util.*;
+
 class Solution {
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
-        boolean[][] can = new boolean[128][128];          // can[old][new]
-        for (char[] m : mappings) can[m[0]][m[1]] = true;
+        Map<Character, Set<Character>> map = new HashMap<>();
+        for (char[] m : mappings) {
+            map.computeIfAbsent(m[0], k -> new HashSet<>()).add(m[1]);
+        }
 
         int n = s.length(), m = sub.length();
         for (int i = 0; i + m <= n; i++) {
-            int j = 0;
-            while (j < m) {
+            boolean ok = true;
+            for (int j = 0; j < m && ok; j++) {
                 char a = sub.charAt(j), b = s.charAt(i + j);
-                if (a != b && !can[a][b]) break;
-                j++;
+                if (a == b) continue;
+                Set<Character> set = map.get(a);
+                if (set == null || !set.contains(b)) ok = false;
             }
-            if (j == m) return true;
+            if (ok) return true;
         }
         return false;
     }
