@@ -1,27 +1,20 @@
 class Solution {
-    private int idx(char c) {
-        if (c >= '0' && c <= '9') return c - '0';             // 0..9
-        if (c >= 'A' && c <= 'Z') return 10 + (c - 'A');      // 10..35
-        return 36 + (c - 'a');                                // 36..61
-    }
-
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
-        long[] allowed = new long[62];                         // allowed[old] = bitmask of new chars
-        for (int c = 0; c < 128; c++) {
-            if (Character.isLetterOrDigit(c) && c < 128) allowed[idx((char) c)] |= 1L << idx((char) c);
-        }
-        for (char[] m : mappings) allowed[idx(m[0])] |= 1L << idx(m[1]);
+        boolean[] ok = new boolean[128 * 128];
+        for (char[] m : mappings) ok[(m[0] << 7) | m[1]] = true;
+        for (int c = 0; c < 128; c++) ok[(c << 7) | c] = true;     // same char always matches
 
-        int n = s.length(), m = sub.length();
-        int[] sIdx = new int[n], subIdx = new int[m];
-        for (int i = 0; i < n; i++) sIdx[i] = idx(s.charAt(i));
-        for (int j = 0; j < m; j++) subIdx[j] = idx(sub.charAt(j));
-
-        for (int i = 0; i + m <= n; i++) {
-            int j = 0;
-            while (j < m && ((allowed[subIdx[j]] >> sIdx[i + j]) & 1L) != 0) j++;
-            if (j == m) return true;
+        char[] a = s.toCharArray(), b = sub.toCharArray();
+        for (int i = 0; i + b.length <= a.length; i++) {
+            if (matchesAt(a, b, i, ok)) return true;
         }
         return false;
+    }
+
+    private boolean matchesAt(char[] s, char[] sub, int start, boolean[] ok) {
+        for (int j = 0; j < sub.length; j++) {
+            if (!ok[(sub[j] << 7) | s[start + j]]) return false;
+        }
+        return true;
     }
 }
