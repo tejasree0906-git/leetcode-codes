@@ -1,14 +1,17 @@
-import java.util.*;
-
 class Solution {
     public int[] arrayChange(int[] nums, int[][] operations) {
-        Map<Integer, Integer> finalVal = new HashMap<>();
-        for (int i = operations.length - 1; i >= 0; i--) {
-            int from = operations[i][0], to = operations[i][1];
-            finalVal.put(from, finalVal.getOrDefault(to, to));
+        int[] pos = new int[1_000_001];
+        java.util.Arrays.fill(pos, -1);
+        for (int i = 0; i < nums.length; i++) pos[nums[i]] = i;
+
+        for (int[] op : operations) {
+            int from = op[0], to = op[1];
+            pos[to] = pos[from];
+            pos[from] = -1;
         }
-        for (int i = 0; i < nums.length; i++) {
-            nums[i] = finalVal.getOrDefault(nums[i], nums[i]);
+        // rebuild result from the final positions
+        for (int v = 1; v <= 1_000_000; v++) {
+            if (pos[v] != -1) nums[pos[v]] = v;
         }
         return nums;
     }
