@@ -1,12 +1,14 @@
+import java.util.*;
+
 class Solution {
     public long maxProduct(int[] nums) {
         final long M = 100000;
-        long m1 = 0, m2 = 0;            // two largest absolute values
-        for (int x : nums) {
-            long a = Math.abs((long) x);
-            if (a > m1) { m2 = m1; m1 = a; }
-            else if (a > m2) m2 = a;
-        }
-        return m1 * m2 * M;
+        Arrays.sort(nums);
+        int n = nums.length;
+        long best = Math.max(
+            Math.abs((long) nums[0] * nums[1]),
+            Math.max(Math.abs((long) nums[n - 1] * nums[n - 2]),
+                     Math.abs((long) nums[0] * nums[n - 1])));
+        return best * M;
     }
 }
