@@ -1,13 +1,14 @@
 class Solution {
     public String replaceDigits(String s) {
-        return helper(s, 0);
-    }
-
-    private String helper(String s, int i) {
-        if (i >= s.length()) return "";
-        if (i + 1 >= s.length()) return String.valueOf(s.charAt(i));
-        char c = s.charAt(i);
-        char shifted = (char) (c + (s.charAt(i + 1) - '0'));
-        return "" + c + shifted + helper(s, i + 2);
+        String alpha = "abcdefghijklmnopqrstuvwxyz";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i += 2) {
+            char c = s.charAt(i);
+            sb.append(c);
+            if (i + 1 < s.length()) {
+                sb.append(alpha.charAt(alpha.indexOf(c) + (s.charAt(i + 1) - '0')));
+            }
+        }
+        return sb.toString();
     }
 }
