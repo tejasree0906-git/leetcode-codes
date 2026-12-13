@@ -1,9 +1,10 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] a = s.toCharArray();
-        for (int i = 1; i < a.length; i += 2) {
-            a[i] = (char) (a[i - 1] + (a[i] - '0'));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            if (i % 2 == 0) sb.append(s.charAt(i));
+            else sb.append((char) (s.charAt(i - 1) + (s.charAt(i) - '0')));
         }
-        return new String(a);
+        return sb.toString();
     }
 }
