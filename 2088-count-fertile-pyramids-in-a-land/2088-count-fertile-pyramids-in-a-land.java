@@ -1,30 +1,28 @@
 class Solution {
     public int countPyramids(int[][] g) {
-        int m = g.length, n = g[0].length;
-        int[][] pre = new int[m][n + 1];
-        for (int i = 0; i < m; i++)
-            for (int j = 0; j < n; j++) pre[i][j + 1] = pre[i][j] + g[i][j];
+        int m = g.length, n = g[0].length, res = 0;
+        int[] up = new int[n], down = new int[n];
+        int[] L = new int[n], R = new int[n];
 
-        int res = 0;
-        for (int i = 0; i < m; i++) {
+        for (int i = 0; i < m; i++) {                  // pyramids: top to bottom
+            runs(g[i], L, R, n);
             for (int j = 0; j < n; j++) {
-                if (g[i][j] == 0) continue;
-                res += extend(pre, i, j, 1, m, n);    // pyramid, grows downward
-                res += extend(pre, i, j, -1, m, n);   // inverse, grows upward
+                up[j] = g[i][j] == 0 ? 0 : Math.min(Math.min(L[j], R[j]), up[j] + 1);
+                res += Math.max(0, up[j] - 1);
+            }
+        }
+        for (int i = m - 1; i >= 0; i--) {             // inverse: bottom to top
+            runs(g[i], L, R, n);
+            for (int j = 0; j < n; j++) {
+                down[j] = g[i][j] == 0 ? 0 : Math.min(Math.min(L[j], R[j]), down[j] + 1);
+                res += Math.max(0, down[j] - 1);
             }
         }
         return res;
     }
 
-    private int extend(int[][] pre, int r, int c, int dir, int m, int n) {
-        int cnt = 0;
-        for (int k = 1; ; k++) {
-            int i = r + dir * k;
-            int lo = c - k, hi = c + k;
-            if (i < 0 || i >= m || lo < 0 || hi >= n) break;
-            if (pre[i][hi + 1] - pre[i][lo] != hi - lo + 1) break;
-            cnt++;                                     // height k+1 is valid
-        }
-        return cnt;
+    private void runs(int[] row, int[] L, int[] R, int n) {
+        for (int j = 0; j < n; j++) L[j] = row[j] == 0 ? 0 : (j > 0 ? L[j - 1] : 0) + 1;
+        for (int j = n - 1; j >= 0; j--) R[j] = row[j] == 0 ? 0 : (j + 1 < n ? R[j + 1] : 0) + 1;
     }
 }
