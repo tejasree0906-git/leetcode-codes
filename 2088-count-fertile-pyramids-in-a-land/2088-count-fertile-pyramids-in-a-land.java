@@ -1,20 +1,22 @@
 class Solution {
-    public int countPyramids(int[][] grid) {
-        return count(grid, true) + count(grid, false);
-    }
-
-    private int count(int[][] g, boolean up) {
+    public int countPyramids(int[][] g) {
         int m = g.length, n = g[0].length, res = 0;
-        int[] prev = new int[n], cur = new int[n];
-        for (int t = 0; t < m; t++) {
-            int i = up ? m - 1 - t : t;      // process from the base toward the apex
+        int[][] a = new int[m][n];   // pyramid, filled bottom to top
+        int[][] b = new int[m][n];   // inverse pyramid, filled top to bottom
+        for (int i = 0; i < m; i++) {
+            int r = m - 1 - i;
             for (int j = 0; j < n; j++) {
-                if (g[i][j] == 0) { cur[j] = 0; continue; }
-                if (t == 0 || j == 0 || j == n - 1) cur[j] = 1;
-                else cur[j] = Math.min(prev[j - 1], Math.min(prev[j], prev[j + 1])) + 1;
-                res += cur[j] - 1;
+                if (g[i][j] == 1) {
+                    b[i][j] = (i == 0 || j == 0 || j == n - 1) ? 1
+                        : Math.min(b[i - 1][j - 1], Math.min(b[i - 1][j], b[i - 1][j + 1])) + 1;
+                    res += b[i][j] - 1;
+                }
+                if (g[r][j] == 1) {
+                    a[r][j] = (r == m - 1 || j == 0 || j == n - 1) ? 1
+                        : Math.min(a[r + 1][j - 1], Math.min(a[r + 1][j], a[r + 1][j + 1])) + 1;
+                    res += a[r][j] - 1;
+                }
             }
-            int[] tmp = prev; prev = cur; cur = tmp;
         }
         return res;
     }
