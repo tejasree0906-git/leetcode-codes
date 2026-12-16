@@ -1,24 +1,21 @@
 class Solution {
     public int longestSubarray(int[] nums) {
-        int keep = 1;   // no replacement used
-        int now = 1;    // current element replaced
-        int used = 1;   // an earlier element replaced
-        long nowVal = Long.MIN_VALUE;
-        int ans = 1;
+        int n = nums.length, prevStart = 0, start = 0, ans = 1;
 
-        for (int i = 1; i < nums.length; i++) {
-            int x = nums[i], prev = nums[i - 1];
+        for (int end = 1; end <= n; end++) {
+            if (end < n && nums[end] >= nums[end - 1]) continue;
 
-            int newUsed = 2; // replace prev with a very small value
-            if (x >= prev) newUsed = Math.max(newUsed, used + 1);
-            if (x >= nowVal) newUsed = Math.max(newUsed, now + 1);
+            int len = end - start;
+            ans = Math.max(ans, Math.min(n, len + 1));
 
-            now = keep + 1;
-            nowVal = prev;
-            keep = x >= prev ? keep + 1 : 1;
-            used = newUsed;
-
-            ans = Math.max(ans, Math.max(used, now));
+            if (start > 0) {
+                int prevLen = start - prevStart;
+                boolean fixLast = prevLen > 1 && nums[start - 2] <= nums[start];
+                boolean fixFirst = len > 1 && nums[start - 1] <= nums[start + 1];
+                if (fixLast || fixFirst) ans = Math.max(ans, prevLen + len);
+            }
+            prevStart = start;
+            start = end;
         }
         return ans;
     }
