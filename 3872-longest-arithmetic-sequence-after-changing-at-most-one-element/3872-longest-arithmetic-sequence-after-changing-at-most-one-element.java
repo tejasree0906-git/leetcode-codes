@@ -1,35 +1,46 @@
 class Solution {
+    private int[] nums;
+    private int n;
+    private int cacheEnd = -1, cacheD = 0; // end index and diff of the latest scanned run
+
+    // longest arithmetic run starting at p (amortised O(1))
+    private int R(int p) {
+        if (p >= n - 1) return 1;
+        int d = nums[p + 1] - nums[p];
+        if (cacheD != d || cacheEnd < p + 1) {
+            int q = p + 1;
+            while (q + 1 < n && nums[q + 1] - nums[q] == d) q++;
+            cacheEnd = q;
+            cacheD = d;
+        }
+        return cacheEnd - p + 1;
+    }
+
     public int longestArithmetic(int[] nums) {
-        int n = nums.length, m = n - 1;
-        int[] e = new int[m];
-        for (int j = 0; j < m; j++) e[j] = nums[j + 1] - nums[j];
+        this.nums = nums;
+        this.n = nums.length;
+        cacheEnd = -1;
 
-        int[] endr = new int[m]; // run of equal diffs ending at j
-        int[] sta = new int[m];  // run of equal diffs starting at j
-        java.util.Arrays.fill(endr, 1);
-        java.util.Arrays.fill(sta, 1);
-        for (int j = 1; j < m; j++)
-            if (e[j] == e[j - 1]) endr[j] = endr[j - 1] + 1;
-        for (int j = m - 2; j >= 0; j--)
-            if (e[j] == e[j + 1]) sta[j] = sta[j + 1] + 1;
-
-        int k = 0; // best count of diffs
-        for (int x : endr) k = Math.max(k, x);
-
+        int ans = 2;
+        int Lprev = 0; // longest run ending at i-1
         for (int i = 0; i < n; i++) {
-            // replacing nums[i] keeps e[i-1] + e[i] fixed, so both diffs become s/2
-            if (i >= 1 && i <= n - 2) {
-                int s = e[i - 1] + e[i];
-                if (s % 2 == 0) {
-                    int h = s / 2;
-                    int a = (i >= 2 && e[i - 2] == h) ? endr[i - 2] : 0;
-                    int b = (i + 1 <= m - 1 && e[i + 1] == h) ? sta[i + 1] : 0;
-                    k = Math.max(k, a + b + 2);
+            if (i >= 1) ans = Math.max(ans, Lprev + 1);
+            if (i <= n - 2) {
+                int r = R(i + 1);
+                ans = Math.max(ans, r + 1);
+                if (i >= 1 && (nums[i + 1] - nums[i - 1]) % 2 == 0) {
+                    int h = (nums[i + 1] - nums[i - 1]) / 2;
+                    int left = (i >= 2 && nums[i - 1] - nums[i - 2] == h) ? Lprev : 1;
+                    int right = (i + 2 < n && nums[i + 2] - nums[i + 1] == h) ? r : 1;
+                    ans = Math.max(ans, left + 1 + right);
                 }
             }
-            if (i >= 2) k = Math.max(k, endr[i - 2] + 1);      // i ends the subarray
-            if (i + 1 <= m - 1) k = Math.max(k, sta[i + 1] + 1); // i starts the subarray
+            // update L for index i
+            if (i == 0) Lprev = 1;
+            else if (i == 1) Lprev = 2;
+            else Lprev = (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) ? Lprev + 1 : 2;
+            ans = Math.max(ans, Lprev);
         }
-        return k + 1; // k diffs means k + 1 elements
+        return ans;
     }
 }
