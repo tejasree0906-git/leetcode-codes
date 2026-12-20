@@ -3,12 +3,10 @@ class Solution {
         int n = nums.length;
         long sum = 0;
         for (int i = 0; i < n; i++) {
+            int min = nums[i], max = nums[i];
             for (int j = i; j < n; j++) {
-                int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
-                for (int k = i; k <= j; k++) {
-                    min = Math.min(min, nums[k]);
-                    max = Math.max(max, nums[k]);
-                }
+                min = Math.min(min, nums[j]);
+                max = Math.max(max, nums[j]);
                 sum += (long) max - min;
             }
         }
