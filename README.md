@@ -46,6 +46,7 @@
 | [1992-find-all-groups-of-farmland](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1992-find-all-groups-of-farmland) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2088-count-fertile-pyramids-in-a-land) |
 | [2097-valid-arrangement-of-pairs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2097-valid-arrangement-of-pairs) |
+| [2104-sum-of-subarray-ranges](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2104-sum-of-subarray-ranges) |
 | [2256-minimum-average-difference](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2256-minimum-average-difference) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [2295-replace-elements-in-an-array](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2295-replace-elements-in-an-array) |
@@ -141,6 +142,7 @@
 | [1111-maximum-nesting-depth-of-two-valid-parentheses-strings](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1111-maximum-nesting-depth-of-two-valid-parentheses-strings) |
 | [1190-reverse-substrings-between-each-pair-of-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1190-reverse-substrings-between-each-pair-of-parentheses) |
 | [1614-maximum-nesting-depth-of-the-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1614-maximum-nesting-depth-of-the-parentheses) |
+| [2104-sum-of-subarray-ranges](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2104-sum-of-subarray-ranges) |
 | [3561-resulting-string-after-adjacent-removals](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3561-resulting-string-after-adjacent-removals) |
 ## Breadth-First Search
 |  |
@@ -300,4 +302,8 @@
 |  |
 | ------- |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3500-minimum-cost-to-divide-array-into-subarrays) |
+## Monotonic Stack
+|  |
+| ------- |
+| [2104-sum-of-subarray-ranges](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2104-sum-of-subarray-ranges) |
 <!---LeetCode Topics End-->
