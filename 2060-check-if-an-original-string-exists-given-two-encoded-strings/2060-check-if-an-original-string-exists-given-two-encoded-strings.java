@@ -1,61 +1,73 @@
+import java.util.*;
+
 class Solution {
+    private char[] a, b;
+    private int n, m;
+
     public boolean possiblyEquals(String s1, String s2) {
-        int n = s1.length(), m = s2.length(), O = 1000;
-        boolean[][][] dp = new boolean[n + 1][m + 1][2000];
-        dp[0][0][O] = true;
+        a = s1.toCharArray(); b = s2.toCharArray();
+        n = a.length; m = b.length;
+        final int O = 1000;
+        boolean[][][] seen = new boolean[n + 1][m + 1][2000];
+        Deque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{0, 0, 0});
+        seen[0][0][O] = true;
 
-        for (int i = 0; i <= n; i++) {
-            for (int j = 0; j <= m; j++) {
-                for (int d = -999; d <= 999; d++) {
-                    if (!dp[i][j][d + O]) continue;
+        List<int[]> nxt = new ArrayList<>();
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            int i = cur[0], j = cur[1], d = cur[2];
+            if (i == n && j == m && d == 0) return true;
 
-                    if (d == 0) {
-                        if (i < n && Character.isDigit(s1.charAt(i))) {
-                            int num = 0;
-                            for (int k = i; k < n && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
-                                num = num * 10 + (s1.charAt(k) - '0');
-                                dp[k + 1][j][num + O] = true;
-                            }
-                        }
-                        if (j < m && Character.isDigit(s2.charAt(j))) {
-                            int num = 0;
-                            for (int k = j; k < m && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
-                                num = num * 10 + (s2.charAt(k) - '0');
-                                dp[i][k + 1][-num + O] = true;
-                            }
-                        }
-                        if (i < n && j < m && Character.isLetter(s1.charAt(i))
-                                && s1.charAt(i) == s2.charAt(j)) {
-                            dp[i + 1][j + 1][O] = true;
-                        }
-                    } else if (d > 0) {
-                        if (j < m) {
-                            if (Character.isDigit(s2.charAt(j))) {
-                                int num = 0;
-                                for (int k = j; k < m && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
-                                    num = num * 10 + (s2.charAt(k) - '0');
-                                    dp[i][k + 1][d - num + O] = true;
-                                }
-                            } else {
-                                dp[i][j + 1][d - 1 + O] = true;
-                            }
-                        }
-                    } else {
-                        if (i < n) {
-                            if (Character.isDigit(s1.charAt(i))) {
-                                int num = 0;
-                                for (int k = i; k < n && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
-                                    num = num * 10 + (s1.charAt(k) - '0');
-                                    dp[k + 1][j][d + num + O] = true;
-                                }
-                            } else {
-                                dp[i + 1][j][d + 1 + O] = true;
-                            }
-                        }
-                    }
+            nxt.clear();
+            next(i, j, d, nxt);
+            for (int[] s : nxt) {
+                if (!seen[s[0]][s[1]][s[2] + O]) {
+                    seen[s[0]][s[1]][s[2] + O] = true;
+                    q.add(s);
                 }
             }
         }
-        return dp[n][m][O];
+        return false;
+    }
+
+    private void next(int i, int j, int d, List<int[]> out) {
+        if (d == 0) {
+            if (i < n && a[i] <= '9') {
+                int num = 0;
+                for (int k = i; k < n && k < i + 3 && a[k] <= '9'; k++) {
+                    num = num * 10 + (a[k] - '0');
+                    out.add(new int[]{k + 1, j, num});
+                }
+            }
+            if (j < m && b[j] <= '9') {
+                int num = 0;
+                for (int k = j; k < m && k < j + 3 && b[k] <= '9'; k++) {
+                    num = num * 10 + (b[k] - '0');
+                    out.add(new int[]{i, k + 1, -num});
+                }
+            }
+            if (i < n && j < m && a[i] > '9' && a[i] == b[j]) out.add(new int[]{i + 1, j + 1, 0});
+        } else if (d > 0) {
+            if (j < m) {
+                if (b[j] <= '9') {
+                    int num = 0;
+                    for (int k = j; k < m && k < j + 3 && b[k] <= '9'; k++) {
+                        num = num * 10 + (b[k] - '0');
+                        out.add(new int[]{i, k + 1, d - num});
+                    }
+                } else out.add(new int[]{i, j + 1, d - 1});
+            }
+        } else {
+            if (i < n) {
+                if (a[i] <= '9') {
+                    int num = 0;
+                    for (int k = i; k < n && k < i + 3 && a[k] <= '9'; k++) {
+                        num = num * 10 + (a[k] - '0');
+                        out.add(new int[]{k + 1, j, d + num});
+                    }
+                } else out.add(new int[]{i + 1, j, d + 1});
+            }
+        }
     }
 }
