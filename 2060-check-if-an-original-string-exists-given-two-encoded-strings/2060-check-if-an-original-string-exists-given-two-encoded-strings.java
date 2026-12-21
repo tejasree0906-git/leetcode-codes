@@ -1,68 +1,61 @@
-import java.util.*;
-
 class Solution {
-    private String s1, s2;
+    private char[] a, b;
     private int n, m;
-    private Map<Long, Boolean> memo = new HashMap<>();
+    private byte[][][] memo;               // 0 = unknown, 1 = true, 2 = false
+    private static final int O = 1000;
 
     public boolean possiblyEquals(String s1, String s2) {
-        this.s1 = s1; this.s2 = s2;
-        n = s1.length(); m = s2.length();
+        a = s1.toCharArray(); b = s2.toCharArray();
+        n = a.length; m = b.length;
+        memo = new byte[n + 1][m + 1][2000];
         return dfs(0, 0, 0);
     }
 
     private boolean dfs(int i, int j, int diff) {
         if (i == n && j == m) return diff == 0;
-        long key = ((long) i * 41 + j) * 4000 + (diff + 2000);
-        Boolean cached = memo.get(key);
-        if (cached != null) return cached;
+        if (memo[i][j][diff + O] != 0) return memo[i][j][diff + O] == 1;
 
         boolean res = false;
         if (diff == 0) {
-            if (i < n && Character.isDigit(s1.charAt(i))) {
+            if (i < n && a[i] <= '9') {
                 int num = 0;
-                for (int k = i; k < n && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
-                    num = num * 10 + (s1.charAt(k) - '0');
-                    if (dfs(k + 1, j, num)) { res = true; break; }
+                for (int k = i; k < n && k < i + 3 && a[k] <= '9' && !res; k++) {
+                    num = num * 10 + (a[k] - '0');
+                    res = dfs(k + 1, j, num);
                 }
             }
-            if (!res && j < m && Character.isDigit(s2.charAt(j))) {
+            if (!res && j < m && b[j] <= '9') {
                 int num = 0;
-                for (int k = j; k < m && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
-                    num = num * 10 + (s2.charAt(k) - '0');
-                    if (dfs(i, k + 1, -num)) { res = true; break; }
+                for (int k = j; k < m && k < j + 3 && b[k] <= '9' && !res; k++) {
+                    num = num * 10 + (b[k] - '0');
+                    res = dfs(i, k + 1, -num);
                 }
             }
-            if (!res && i < n && j < m && Character.isLetter(s1.charAt(i))
-                    && s1.charAt(i) == s2.charAt(j)) {
+            if (!res && i < n && j < m && a[i] > '9' && a[i] == b[j]) {
                 res = dfs(i + 1, j + 1, 0);
             }
-        } else if (diff > 0) {                       // s1 ahead -> advance s2
+        } else if (diff > 0) {
             if (j < m) {
-                if (Character.isDigit(s2.charAt(j))) {
+                if (b[j] <= '9') {
                     int num = 0;
-                    for (int k = j; k < m && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
-                        num = num * 10 + (s2.charAt(k) - '0');
-                        if (dfs(i, k + 1, diff - num)) { res = true; break; }
+                    for (int k = j; k < m && k < j + 3 && b[k] <= '9' && !res; k++) {
+                        num = num * 10 + (b[k] - '0');
+                        res = dfs(i, k + 1, diff - num);
                     }
-                } else {
-                    res = dfs(i, j + 1, diff - 1);
-                }
+                } else res = dfs(i, j + 1, diff - 1);
             }
-        } else {                                     // s2 ahead -> advance s1
+        } else {
             if (i < n) {
-                if (Character.isDigit(s1.charAt(i))) {
+                if (a[i] <= '9') {
                     int num = 0;
-                    for (int k = i; k < n && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
-                        num = num * 10 + (s1.charAt(k) - '0');
-                        if (dfs(k + 1, j, diff + num)) { res = true; break; }
+                    for (int k = i; k < n && k < i + 3 && a[k] <= '9' && !res; k++) {
+                        num = num * 10 + (a[k] - '0');
+                        res = dfs(k + 1, j, diff + num);
                     }
-                } else {
-                    res = dfs(i + 1, j, diff + 1);
-                }
+                } else res = dfs(i + 1, j, diff + 1);
             }
         }
-        memo.put(key, res);
+        memo[i][j][diff + O] = (byte) (res ? 1 : 2);
         return res;
     }
 }
