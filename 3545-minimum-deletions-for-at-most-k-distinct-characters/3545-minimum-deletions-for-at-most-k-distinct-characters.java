@@ -1,26 +1,19 @@
 class Solution {
     public int minDeletion(String s, int k) {
-        int[] freq = new int[26];
-        for (char c : s.toCharArray()) {
-            freq[c - 'a']++;
-        }
+        int n = s.length();
+        int longest = 0;
 
-        int[] bucket = new int[s.length() + 1]; // bucket[f] = letters occurring f times
-        int distinct = 0;
-        for (int f : freq) {
-            if (f > 0) {
-                bucket[f]++;
-                distinct++;
+        for (int mask = 0; mask < (1 << n); mask++) {
+            int seen = 0; // letters present in the kept characters
+            for (int i = 0; i < n; i++) {
+                if ((mask & (1 << i)) != 0) {
+                    seen |= 1 << (s.charAt(i) - 'a');
+                }
+            }
+            if (Integer.bitCount(seen) <= k) {
+                longest = Math.max(longest, Integer.bitCount(mask));
             }
         }
-
-        int toRemove = Math.max(0, distinct - k);
-        int deletions = 0;
-        for (int f = 1; f <= s.length() && toRemove > 0; f++) {
-            int take = Math.min(bucket[f], toRemove);
-            deletions += take * f;
-            toRemove -= take;
-        }
-        return deletions;
+        return n - longest;
     }
 }
