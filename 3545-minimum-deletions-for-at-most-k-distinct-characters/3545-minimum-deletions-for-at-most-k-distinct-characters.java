@@ -1,16 +1,18 @@
-import java.util.Arrays;
+import java.util.*;
 
 class Solution {
     public int minDeletion(String s, int k) {
-        int[] freq = new int[26];
+        Map<Character, Integer> map = new HashMap<>();
         for (char c : s.toCharArray()) {
-            freq[c - 'a']++;
+            map.put(c, map.getOrDefault(c, 0) + 1);
         }
-        Arrays.sort(freq);
+
+        List<Integer> counts = new ArrayList<>(map.values());
+        Collections.sort(counts);
 
         int deletions = 0;
-        for (int i = 0; i < 26 - k; i++) {
-            deletions += freq[i];
+        for (int i = 0; i < counts.size() - k; i++) {
+            deletions += counts.get(i);
         }
         return deletions;
     }
