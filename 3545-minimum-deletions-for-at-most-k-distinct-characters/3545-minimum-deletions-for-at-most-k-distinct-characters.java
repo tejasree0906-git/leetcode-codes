@@ -1,18 +1,20 @@
-import java.util.*;
+import java.util.PriorityQueue;
 
 class Solution {
     public int minDeletion(String s, int k) {
-        Map<Character, Integer> map = new HashMap<>();
+        int[] freq = new int[26];
         for (char c : s.toCharArray()) {
-            map.put(c, map.getOrDefault(c, 0) + 1);
+            freq[c - 'a']++;
         }
 
-        List<Integer> counts = new ArrayList<>(map.values());
-        Collections.sort(counts);
+        PriorityQueue<Integer> heap = new PriorityQueue<>();
+        for (int f : freq) {
+            if (f > 0) heap.offer(f);
+        }
 
         int deletions = 0;
-        for (int i = 0; i < counts.size() - k; i++) {
-            deletions += counts.get(i);
+        while (heap.size() > k) {
+            deletions += heap.poll();
         }
         return deletions;
     }
