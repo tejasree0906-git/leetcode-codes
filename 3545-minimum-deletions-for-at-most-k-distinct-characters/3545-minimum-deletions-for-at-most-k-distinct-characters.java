@@ -1,17 +1,26 @@
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 class Solution {
     public int minDeletion(String s, int k) {
-        Map<Integer, Long> map = s.chars()
-                .boxed()
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        int[] freq = new int[26];
+        for (char c : s.toCharArray()) {
+            freq[c - 'a']++;
+        }
 
-        return map.values().stream()
-                .sorted()
-                .limit(Math.max(0, map.size() - k))
-                .mapToInt(Long::intValue)
-                .sum();
+        int[] bucket = new int[s.length() + 1]; // bucket[f] = letters occurring f times
+        int distinct = 0;
+        for (int f : freq) {
+            if (f > 0) {
+                bucket[f]++;
+                distinct++;
+            }
+        }
+
+        int toRemove = Math.max(0, distinct - k);
+        int deletions = 0;
+        for (int f = 1; f <= s.length() && toRemove > 0; f++) {
+            int take = Math.min(bucket[f], toRemove);
+            deletions += take * f;
+            toRemove -= take;
+        }
+        return deletions;
     }
 }
