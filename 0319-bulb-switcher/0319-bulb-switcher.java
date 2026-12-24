@@ -1,10 +1,9 @@
 class Solution {
     public int bulbSwitch(int n) {
-        if (n == 0) return 0;
-        long x = n;
-        while (x * x > n) {
-            x = (x + n / x) / 2;
+        int count = 0;
+        for (long i = 1; i * i <= n; i++) {
+            count++;
         }
-        return (int) x;
+        return count;
     }
 }
