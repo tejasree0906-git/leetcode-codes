@@ -22,6 +22,7 @@
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 | [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2124-check-if-all-as-appears-before-all-bs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2124-check-if-all-as-appears-before-all-bs) |
+| [2262-total-appeal-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2262-total-appeal-of-a-string) |
 | [2301-match-substring-after-replacement](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2301-match-substring-after-replacement) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
@@ -87,6 +88,7 @@
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 | [2086-minimum-number-of-food-buckets-to-feed-the-hamsters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) |
 | [2088-count-fertile-pyramids-in-a-land](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2088-count-fertile-pyramids-in-a-land) |
+| [2262-total-appeal-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2262-total-appeal-of-a-string) |
 | [2267-check-if-there-is-a-valid-parentheses-string-path](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2267-check-if-there-is-a-valid-parentheses-string-path) |
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3500-minimum-cost-to-divide-array-into-subarrays) |
@@ -105,6 +107,7 @@
 | [1357-apply-discount-every-n-orders](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1357-apply-discount-every-n-orders) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [1807-evaluate-the-bracket-pairs-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1807-evaluate-the-bracket-pairs-of-a-string) |
+| [2262-total-appeal-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2262-total-appeal-of-a-string) |
 | [2295-replace-elements-in-an-array](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2295-replace-elements-in-an-array) |
 | [2301-match-substring-after-replacement](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2301-match-substring-after-replacement) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
