@@ -1,10 +1,17 @@
 class Solution {
     public int bulbSwitch(int n) {
-        int count = 0;
-        for (int odd = 1; n >= odd; odd += 2) {
-            n -= odd;
-            count++;
+        int result = 0;
+        int bit = 1 << 30;
+        while (bit > n) bit >>= 2;
+        while (bit != 0) {
+            if (n >= result + bit) {
+                n -= result + bit;
+                result = (result >> 1) + bit;
+            } else {
+                result >>= 1;
+            }
+            bit >>= 2;
         }
-        return count;
+        return result;
     }
 }
