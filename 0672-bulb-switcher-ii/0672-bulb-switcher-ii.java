@@ -1,25 +1,23 @@
-import java.util.*;
-
 class Solution {
-    private final int[] buttons = {0b111111, 0b101010, 0b010101, 0b001001};
-    private final Set<Integer> result = new HashSet<>();
-    private final boolean[][] seen = new boolean[64][4];
-    private int limit;
-
     public int flipLights(int n, int presses) {
-        limit = (1 << Math.min(n, 6)) - 1;
-        dfs(0, Math.min(presses, 3));
-        return result.size();
-    }
+        int limit = (1 << Math.min(n, 6)) - 1;
+        int[] buttons = {0b111111, 0b101010, 0b010101, 0b001001};
+        boolean[] dp = new boolean[64];
+        dp[0] = true;
 
-    private void dfs(int state, int left) {
-        if (left == 0) {
-            result.add(state);
-            return;
+        for (int p = 0; p < presses; p++) {
+            boolean[] next = new boolean[64];
+            for (int s = 0; s < 64; s++) {
+                if (!dp[s]) continue;
+                for (int b : buttons) next[(s ^ b) & limit] = true;
+            }
+            dp = next;
         }
-        if (seen[state][left]) return;
-        seen[state][left] = true;
 
-        for (int b : buttons) dfs((state ^ b) & limit, left - 1);
+        int count = 0;
+        for (boolean reachable : dp) {
+            if (reachable) count++;
+        }
+        return count;
     }
 }
