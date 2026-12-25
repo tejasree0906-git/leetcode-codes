@@ -1,20 +1,25 @@
 import java.util.*;
 
 class Solution {
-    public int flipLights(int n, int presses) {
-        int limit = (1 << Math.min(n, 6)) - 1;
-        int[] buttons = {0b111111, 0b101010, 0b010101, 0b001001};
-        Set<Integer> current = new HashSet<>();
-        current.add(0);
+    private final int[] buttons = {0b111111, 0b101010, 0b010101, 0b001001};
+    private final Set<Integer> result = new HashSet<>();
+    private final boolean[][] seen = new boolean[64][4];
+    private int limit;
 
-        // The number of states stops changing after 3 presses
-        for (int p = 0; p < Math.min(presses, 3); p++) {
-            Set<Integer> next = new HashSet<>();
-            for (int state : current) {
-                for (int b : buttons) next.add((state ^ b) & limit);
-            }
-            current = next;
+    public int flipLights(int n, int presses) {
+        limit = (1 << Math.min(n, 6)) - 1;
+        dfs(0, Math.min(presses, 3));
+        return result.size();
+    }
+
+    private void dfs(int state, int left) {
+        if (left == 0) {
+            result.add(state);
+            return;
         }
-        return current.size();
+        if (seen[state][left]) return;
+        seen[state][left] = true;
+
+        for (int b : buttons) dfs((state ^ b) & limit, left - 1);
     }
 }
