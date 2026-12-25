@@ -72,6 +72,7 @@
 |  |
 | ------- |
 | [0319-bulb-switcher](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0319-bulb-switcher) |
+| [0672-bulb-switcher-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0672-bulb-switcher-ii) |
 | [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 | [1352-product-of-the-last-k-numbers](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1352-product-of-the-last-k-numbers) |
 | [3360-stone-removal-game](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3360-stone-removal-game) |
@@ -156,6 +157,7 @@
 |  |
 | ------- |
 | [0301-remove-invalid-parentheses](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0301-remove-invalid-parentheses) |
+| [0672-bulb-switcher-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0672-bulb-switcher-ii) |
 | [1096-brace-expansion-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1096-brace-expansion-ii) |
 | [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
@@ -207,6 +209,7 @@
 ## Depth-First Search
 |  |
 | ------- |
+| [0672-bulb-switcher-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0672-bulb-switcher-ii) |
 | [1202-smallest-string-with-swaps](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1202-smallest-string-with-swaps) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
 | [1992-find-all-groups-of-farmland](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1992-find-all-groups-of-farmland) |
@@ -324,4 +327,8 @@
 |  |
 | ------- |
 | [0319-bulb-switcher](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0319-bulb-switcher) |
+## Bit Manipulation
+|  |
+| ------- |
+| [0672-bulb-switcher-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0672-bulb-switcher-ii) |
 <!---LeetCode Topics End-->
