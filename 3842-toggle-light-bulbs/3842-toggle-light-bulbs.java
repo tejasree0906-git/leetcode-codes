@@ -1,8 +1,16 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        TreeSet<Integer> set = new TreeSet<>();
-        for (int b : bulbs)
-            if (!set.remove(b)) set.add(b);
-        return new ArrayList<>(set);
+        List<Integer> s = new ArrayList<>(bulbs);
+        Collections.sort(s);
+        List<Integer> res = new ArrayList<>();
+
+        int i = 0;
+        while (i < s.size()) {
+            int j = i;
+            while (j < s.size() && s.get(j).equals(s.get(i))) j++;
+            if ((j - i) % 2 == 1) res.add(s.get(i));
+            i = j;
+        }
+        return res;
     }
 }
