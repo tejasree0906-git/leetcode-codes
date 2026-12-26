@@ -1,7 +1,10 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        BitSet bits = new BitSet(101);
-        for (int b : bulbs) bits.flip(b);
-        return bits.stream().boxed().collect(Collectors.toList());
+        return bulbs.stream()
+            .collect(Collectors.groupingBy(b -> b, TreeMap::new, Collectors.counting()))
+            .entrySet().stream()
+            .filter(e -> e.getValue() % 2 == 1)
+            .map(Map.Entry::getKey)
+            .collect(Collectors.toList());
     }
 }
