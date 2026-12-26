@@ -37,6 +37,7 @@
 | [3360-stone-removal-game](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3360-stone-removal-game) |
 | [3498-reverse-degree-of-a-string](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3498-reverse-degree-of-a-string) |
 | [3561-resulting-string-after-adjacent-removals](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3561-resulting-string-after-adjacent-removals) |
+| [3842-toggle-light-bulbs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3842-toggle-light-bulbs) |
 ## Array
 |  |
 | ------- |
@@ -64,6 +65,7 @@
 | [3550-smallest-index-with-digit-sum-equal-to-index](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3550-smallest-index-with-digit-sum-equal-to-index) |
 | [3732-maximum-product-of-three-elements-after-one-replacement](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3732-maximum-product-of-three-elements-after-one-replacement) |
 | [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
+| [3842-toggle-light-bulbs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3842-toggle-light-bulbs) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
 | [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
@@ -114,6 +116,7 @@
 | [2301-match-substring-after-replacement](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2301-match-substring-after-replacement) |
 | [3331-find-subtree-sizes-after-changes](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3331-find-subtree-sizes-after-changes) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3842-toggle-light-bulbs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3842-toggle-light-bulbs) |
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
 ## Binary Search
 |  |
@@ -171,6 +174,7 @@
 | [3041-maximize-consecutive-elements-in-an-array-after-modification](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3041-maximize-consecutive-elements-in-an-array-after-modification) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
 | [3732-maximum-product-of-three-elements-after-one-replacement](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3732-maximum-product-of-three-elements-after-one-replacement) |
+| [3842-toggle-light-bulbs](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3842-toggle-light-bulbs) |
 | [3947-maximum-number-of-items-from-sale-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3947-maximum-number-of-items-from-sale-ii) |
 ## Bracket Sequences
 |  |
