@@ -1,9 +1,12 @@
+import java.util.Arrays;
+
 class Solution {
     public String trafficSignal(int timer) {
-        return switch (timer) {
-            case 0 -> "Green";
-            case 30 -> "Orange";
-            default -> (timer > 30 && timer <= 90) ? "Red" : "Invalid";
-        };
+        String[] signal = new String[1001];
+        Arrays.fill(signal, "Invalid");
+        Arrays.fill(signal, 31, 91, "Red");   // end index is exclusive
+        signal[0] = "Green";
+        signal[30] = "Orange";
+        return signal[timer];
     }
 }
