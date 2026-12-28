@@ -1,24 +1,24 @@
-import java.util.Arrays;
+import java.util.*;
 
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
-        int[] far = new int[n];
-        Arrays.fill(far, -1);
+        List<int[]> ranges = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             if (lights[i] > 0) {
-                int start = Math.max(0, i - lights[i]);
-                far[start] = Math.max(far[start], i + lights[i]);
+                ranges.add(new int[]{
+                    Math.max(0, i - lights[i]),
+                    Math.min(n - 1, i + lights[i])
+                });
             }
         }
-        int bulbs = 0, reach = -1, addedReach = -1;
-        for (int i = 0; i < n; i++) {
-            reach = Math.max(reach, far[i]);
-            if (i > reach && i > addedReach) {
-                bulbs++;
-                addedReach = i + 2;
-            }
+        ranges.sort(Comparator.comparingInt(r -> r[0]));
+
+        int bulbs = 0, next = 0;
+        for (int[] r : ranges) {
+            if (r[0] > next) bulbs += (r[0] - next + 2) / 3;
+            next = Math.max(next, r[1] + 1);
         }
-        return bulbs;
+        return bulbs + (n - next + 2) / 3;
     }
 }
