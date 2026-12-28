@@ -8,20 +8,16 @@ class Solution {
                 diff[Math.min(n - 1, i + lights[i]) + 1]--;
             }
         }
-        int[] cover = new int[n];
-        for (int i = 0, active = 0; i < n; i++) {
+        int bulbs = 0, active = 0, dark = 0;
+        for (int i = 0; i < n; i++) {
             active += diff[i];
-            cover[i] = active;
-        }
-        int bulbs = 0;
-        for (int i = 0; i < n; ) {
-            if (cover[i] == 0) {
-                bulbs++;
-                i += 3;
+            if (active == 0) {
+                dark++;
             } else {
-                i++;
+                bulbs += (dark + 2) / 3;
+                dark = 0;
             }
         }
-        return bulbs;
+        return bulbs + (dark + 2) / 3;
     }
 }
