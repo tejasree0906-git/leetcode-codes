@@ -1,23 +1,27 @@
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
-        int[] diff = new int[n + 1];
+        boolean[] lit = new boolean[n];
+
+        int right = -1;
         for (int i = 0; i < n; i++) {
-            if (lights[i] > 0) {
-                diff[Math.max(0, i - lights[i])]++;
-                diff[Math.min(n - 1, i + lights[i]) + 1]--;
+            if (lights[i] > 0) right = Math.max(right, i + lights[i]);
+            if (i <= right) lit[i] = true;
+        }
+
+        int left = n;
+        for (int i = n - 1; i >= 0; i--) {
+            if (lights[i] > 0) left = Math.min(left, i - lights[i]);
+            if (i >= left) lit[i] = true;
+        }
+
+        int bulbs = 0;
+        for (int i = 0; i < n; i++) {
+            if (!lit[i]) {
+                bulbs++;
+                i += 2;
             }
         }
-        int bulbs = 0, active = 0, dark = 0;
-        for (int i = 0; i < n; i++) {
-            active += diff[i];
-            if (active == 0) {
-                dark++;
-            } else {
-                bulbs += (dark + 2) / 3;
-                dark = 0;
-            }
-        }
-        return bulbs + (dark + 2) / 3;
+        return bulbs;
     }
 }
