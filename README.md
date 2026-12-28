@@ -72,6 +72,7 @@
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
 | [3946-maximum-number-of-items-from-sale-i](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3946-maximum-number-of-items-from-sale-i) |
 | [3947-maximum-number-of-items-from-sale-ii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3947-maximum-number-of-items-from-sale-ii) |
+| [3964-minimum-lights-to-illuminate-a-road](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3964-minimum-lights-to-illuminate-a-road) |
 ## Math
 |  |
 | ------- |
@@ -139,6 +140,7 @@
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [2256-minimum-average-difference](https://github.com/tejasree0906-git/leetcode-codes/tree/master/2256-minimum-average-difference) |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3500-minimum-cost-to-divide-array-into-subarrays) |
+| [3964-minimum-lights-to-illuminate-a-road](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3964-minimum-lights-to-illuminate-a-road) |
 ## Backtracking
 |  |
 | ------- |
