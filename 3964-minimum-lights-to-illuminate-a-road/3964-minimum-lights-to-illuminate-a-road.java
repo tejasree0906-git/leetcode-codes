@@ -1,25 +1,22 @@
+import java.util.Arrays;
+
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
-        boolean[] lit = new boolean[n];
-
-        int right = -1;
+        int[] far = new int[n];
+        Arrays.fill(far, -1);
         for (int i = 0; i < n; i++) {
-            if (lights[i] > 0) right = Math.max(right, i + lights[i]);
-            if (i <= right) lit[i] = true;
+            if (lights[i] > 0) {
+                int start = Math.max(0, i - lights[i]);
+                far[start] = Math.max(far[start], i + lights[i]);
+            }
         }
-
-        int left = n;
-        for (int i = n - 1; i >= 0; i--) {
-            if (lights[i] > 0) left = Math.min(left, i - lights[i]);
-            if (i >= left) lit[i] = true;
-        }
-
-        int bulbs = 0;
+        int bulbs = 0, reach = -1, addedReach = -1;
         for (int i = 0; i < n; i++) {
-            if (!lit[i]) {
+            reach = Math.max(reach, far[i]);
+            if (i > reach && i > addedReach) {
                 bulbs++;
-                i += 2;
+                addedReach = i + 2;
             }
         }
         return bulbs;
