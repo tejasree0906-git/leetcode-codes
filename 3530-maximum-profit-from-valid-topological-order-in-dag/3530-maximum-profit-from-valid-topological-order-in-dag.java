@@ -1,26 +1,25 @@
 class Solution {
-    private int n;
-    private int[] pre, score, memo;
-
     public int maxProfit(int n, int[][] edges, int[] score) {
-        this.n = n;
-        this.score = score;
-        pre = new int[n];
+        int[] pre = new int[n];
         for (int[] e : edges) pre[e[1]] |= 1 << e[0];
-        memo = new int[1 << n];
-        Arrays.fill(memo, -1);
-        return solve(0);
-    }
+        int size = 1 << n;
+        int[] sum = new int[size];
+        for (int mask = 1; mask < size; mask++)
+            sum[mask] = sum[mask & (mask - 1)] + score[Integer.numberOfTrailingZeros(mask)];
 
-    // best profit obtainable from the nodes not yet in mask
-    private int solve(int mask) {
-        if (mask == (1 << n) - 1) return 0;
-        if (memo[mask] != -1) return memo[mask];
-        int pos = Integer.bitCount(mask) + 1, best = 0;
-        for (int i = 0; i < n; i++) {
-            if ((mask & (1 << i)) != 0 || (mask & pre[i]) != pre[i]) continue;
-            best = Math.max(best, score[i] * pos + solve(mask | (1 << i)));
+        int total = sum[size - 1];
+        int[] dp = new int[size];
+        Arrays.fill(dp, -1);
+        dp[0] = 0;
+        for (int mask = 0; mask < size; mask++) {
+            if (dp[mask] < 0) continue;
+            int gain = dp[mask] + total - sum[mask]; // every unplaced node earns once more
+            for (int m = (size - 1) ^ mask; m != 0; m &= m - 1) {
+                int i = Integer.numberOfTrailingZeros(m);
+                if ((mask & pre[i]) == pre[i])
+                    dp[mask | (1 << i)] = Math.max(dp[mask | (1 << i)], gain);
+            }
         }
-        return memo[mask] = best;
+        return dp[size - 1];
     }
 }
