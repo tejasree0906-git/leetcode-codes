@@ -1,23 +1,35 @@
 class Solution {
     public int maxProfit(int n, int[][] edges, int[] score) {
         int[] pre = new int[n];
-        for (int[] e : edges) pre[e[1]] |= 1 << e[0];
-        int size = 1 << n;
-        int[] sum = new int[size];
-        for (int mask = 1; mask < size; mask++)
-            sum[mask] = sum[mask & (mask - 1)] + score[Integer.numberOfTrailingZeros(mask)];
+        int[] suc = new int[n];
+        for (int[] e : edges) {
+            pre[e[1]] |= 1 << e[0];
+            suc[e[0]] |= 1 << e[1];
+        }
 
-        int total = sum[size - 1];
+        int size = 1 << n;
         int[] dp = new int[size];
+        int[] ready = new int[size];                 // nodes that can be placed next
         Arrays.fill(dp, -1);
         dp[0] = 0;
+        for (int i = 0; i < n; i++)
+            if (pre[i] == 0) ready[0] |= 1 << i;
+
         for (int mask = 0; mask < size; mask++) {
             if (dp[mask] < 0) continue;
-            int gain = dp[mask] + total - sum[mask]; // every unplaced node earns once more
-            for (int m = (size - 1) ^ mask; m != 0; m &= m - 1) {
+            int pos = Integer.bitCount(mask) + 1;
+            for (int m = ready[mask]; m != 0; m &= m - 1) {
                 int i = Integer.numberOfTrailingZeros(m);
-                if ((mask & pre[i]) == pre[i])
-                    dp[mask | (1 << i)] = Math.max(dp[mask | (1 << i)], gain);
+                int next = mask | (1 << i);
+                if (dp[next] < 0) {                  // build ready set only once
+                    int r = ready[mask] ^ (1 << i);
+                    for (int s = suc[i]; s != 0; s &= s - 1) {
+                        int c = Integer.numberOfTrailingZeros(s);
+                        if ((next & pre[c]) == pre[c]) r |= 1 << c;
+                    }
+                    ready[next] = r;
+                }
+                dp[next] = Math.max(dp[next], dp[mask] + score[i] * pos);
             }
         }
         return dp[size - 1];
