@@ -1,15 +1,13 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        for (int i = 0; i < arr.length; i++) {
-            boolean distinct = true;
-            for (int j = 0; j < arr.length; j++) {
-                if (i != j && arr[i].equals(arr[j])) {
-                    distinct = false;
-                    break;
-                }
-            }
-            if (distinct && --k == 0) return arr[i];
-        }
-        return "";
+        return Arrays.stream(arr)
+                .collect(Collectors.groupingBy(Function.identity(),
+                        LinkedHashMap::new, Collectors.counting()))
+                .entrySet().stream()
+                .filter(e -> e.getValue() == 1)
+                .map(Map.Entry::getKey)
+                .skip(k - 1)
+                .findFirst()
+                .orElse("");
     }
 }
