@@ -1,13 +1,14 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        Set<String> seen = new HashSet<>();
-        Set<String> repeated = new HashSet<>();
-        for (String s : arr) {
-            if (!seen.add(s)) repeated.add(s);
-        }
-
-        for (String s : arr) {
-            if (!repeated.contains(s) && --k == 0) return s;
+        for (int i = 0; i < arr.length; i++) {
+            boolean distinct = true;
+            for (int j = 0; j < arr.length; j++) {
+                if (i != j && arr[i].equals(arr[j])) {
+                    distinct = false;
+                    break;
+                }
+            }
+            if (distinct && --k == 0) return arr[i];
         }
         return "";
     }
