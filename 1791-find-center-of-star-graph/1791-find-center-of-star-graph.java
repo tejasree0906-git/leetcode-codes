@@ -1,10 +1,10 @@
 class Solution {
     public int findCenter(int[][] edges) {
-        Set<Integer> seen = new HashSet<>();
+        Map<Integer, Integer> freq = new HashMap<>();
 
         for (int[] edge : edges) {
             for (int node : edge) {
-                if (!seen.add(node)) {
+                if (freq.merge(node, 1, Integer::sum) > 1) {
                     return node;
                 }
             }
