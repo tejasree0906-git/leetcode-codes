@@ -1,14 +1,13 @@
 class Solution {
     public int findCenter(int[][] edges) {
-        Map<Integer, Integer> freq = new HashMap<>();
+        long n = edges.length + 1;
+        long sum = 0;
 
         for (int[] edge : edges) {
-            for (int node : edge) {
-                if (freq.merge(node, 1, Integer::sum) > 1) {
-                    return node;
-                }
-            }
+            sum += edge[0] + edge[1];
         }
-        return -1;
+
+        // sum = n(n+1)/2 + (n-2) * center
+        return (int) ((sum - n * (n + 1) / 2) / (n - 2));
     }
 }
