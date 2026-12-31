@@ -1,16 +1,12 @@
 class Solution {
     public int findCenter(int[][] edges) {
-        int n = edges.length + 1;
-        int[] degree = new int[n + 1];
+        Set<Integer> seen = new HashSet<>();
 
         for (int[] edge : edges) {
-            degree[edge[0]]++;
-            degree[edge[1]]++;
-        }
-
-        for (int i = 1; i <= n; i++) {
-            if (degree[i] == n - 1) {
-                return i;
+            for (int node : edge) {
+                if (!seen.add(node)) {
+                    return node;
+                }
             }
         }
         return -1;
