@@ -130,6 +130,7 @@
 ## Binary Search
 |  |
 | ------- |
+| [0278-first-bad-version](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0278-first-bad-version) |
 | [1201-ugly-number-iii](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1201-ugly-number-iii) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/tejasree0906-git/leetcode-codes/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [3934-smallest-unique-subarray](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3934-smallest-unique-subarray) |
@@ -354,4 +355,8 @@
 |  |
 | ------- |
 | [3530-maximum-profit-from-valid-topological-order-in-dag](https://github.com/tejasree0906-git/leetcode-codes/tree/master/3530-maximum-profit-from-valid-topological-order-in-dag) |
+## Interactive
+|  |
+| ------- |
+| [0278-first-bad-version](https://github.com/tejasree0906-git/leetcode-codes/tree/master/0278-first-bad-version) |
 <!---LeetCode Topics End-->
