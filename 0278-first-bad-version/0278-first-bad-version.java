@@ -1,16 +1,14 @@
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        return search(1, n);
-    }
-
-    private int search(int low, int high) {
-        if (low == high) {
-            return low;
+        int low = 1, high = n;
+        while (low < high) {
+            int mid = (low + high) >>> 1; // stays correct if the sum overflows
+            if (isBadVersion(mid)) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
         }
-        int mid = low + (high - low) / 2;
-        if (isBadVersion(mid)) {
-            return search(low, mid);
-        }
-        return search(mid + 1, high);
+        return low;
     }
 }
