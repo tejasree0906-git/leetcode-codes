@@ -1,10 +1,10 @@
 class Solution {
     public int secondHighest(String s) {
-        TreeSet<Integer> set = new TreeSet<>();
+        int mask = 0;
         for (char c : s.toCharArray()) {
-            if (Character.isDigit(c)) set.add(c - '0');
+            if (Character.isDigit(c)) mask |= 1 << (c - '0');
         }
-        set.pollLast();
-        return set.isEmpty() ? -1 : set.last();
+        mask ^= Integer.highestOneBit(mask);
+        return mask == 0 ? -1 : 31 - Integer.numberOfLeadingZeros(mask);
     }
 }
