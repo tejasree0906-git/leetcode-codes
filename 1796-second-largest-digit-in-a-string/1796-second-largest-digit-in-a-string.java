@@ -1,13 +1,10 @@
 class Solution {
     public int secondHighest(String s) {
-        boolean[] seen = new boolean[10];
+        TreeSet<Integer> set = new TreeSet<>();
         for (char c : s.toCharArray()) {
-            if (Character.isDigit(c)) seen[c - '0'] = true;
+            if (Character.isDigit(c)) set.add(c - '0');
         }
-        int count = 0;
-        for (int d = 9; d >= 0; d--) {
-            if (seen[d] && ++count == 2) return d;
-        }
-        return -1;
+        set.pollLast();
+        return set.isEmpty() ? -1 : set.last();
     }
 }
