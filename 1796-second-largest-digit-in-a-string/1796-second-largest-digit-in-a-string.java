@@ -1,16 +1,13 @@
 class Solution {
     public int secondHighest(String s) {
-        int first = -1, second = -1;
+        boolean[] seen = new boolean[10];
         for (char c : s.toCharArray()) {
-            if (!Character.isDigit(c)) continue;
-            int d = c - '0';
-            if (d > first) {
-                second = first;
-                first = d;
-            } else if (d > second && d < first) {
-                second = d;
-            }
+            if (Character.isDigit(c)) seen[c - '0'] = true;
         }
-        return second;
+        int count = 0;
+        for (int d = 9; d >= 0; d--) {
+            if (seen[d] && ++count == 2) return d;
+        }
+        return -1;
     }
 }
