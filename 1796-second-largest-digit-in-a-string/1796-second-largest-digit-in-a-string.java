@@ -1,10 +1,9 @@
 class Solution {
     public int secondHighest(String s) {
-        int mask = 0;
-        for (char c : s.toCharArray()) {
-            if (Character.isDigit(c)) mask |= 1 << (c - '0');
+        int count = 0;
+        for (char c = '9'; c >= '0'; c--) {
+            if (s.indexOf(c) >= 0 && ++count == 2) return c - '0';
         }
-        mask ^= Integer.highestOneBit(mask);
-        return mask == 0 ? -1 : 31 - Integer.numberOfLeadingZeros(mask);
+        return -1;
     }
 }
